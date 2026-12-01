@@ -1,28 +1,76 @@
 import Image from "next/image";
-import { links, site } from "@/data/site";
+import { links, openingHours, site } from "@/data/site";
 import { CurrentYear } from "./CurrentYear";
 import styles from "./Footer.module.css";
 
+/** Rodapé: nome gigante, informações em colunas e o dono de costas (camiseta da marca). */
 export function Footer() {
   const { street, unit, city } = site.address;
 
   return (
     <footer className={styles.footer}>
-      <Image className={styles.logo} src={site.logo} alt={site.name} width={150} height={64} />
-      <address>
-        {street} – {unit} · {city}
-      </address>
-      <nav className={styles.links} aria-label="Redes">
-        <a href={links.instagram} target="_blank" rel="noopener">
-          Instagram
-        </a>
-        <a href={links.whatsapp} target="_blank" rel="noopener">
-          WhatsApp
-        </a>
-      </nav>
-      <p>
-        © <CurrentYear /> {site.name}
-      </p>
+      <div className={styles.main}>
+        <div className={styles.info}>
+          <p className={styles.brand} aria-label={site.name}>
+            <span>Erich</span>
+            <span>Supplements</span>
+          </p>
+
+          <div className={styles.cols}>
+            <div>
+              <h3>Loja</h3>
+              <address>
+                {street}
+                <br />
+                {unit} · {city}
+              </address>
+              <a href={links.maps} target="_blank" rel="noopener">
+                Como chegar ↗
+              </a>
+            </div>
+            <div>
+              <h3>Horários</h3>
+              <ul>
+                {openingHours.map((row) => (
+                  <li key={row.label}>
+                    {row.label}: <strong>{row.hours}</strong>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <nav aria-label="Contato e redes">
+              <h3>Fale com a gente</h3>
+              <a href={links.whatsapp} target="_blank" rel="noopener">
+                WhatsApp ↗
+              </a>
+              <a href={links.instagram} target="_blank" rel="noopener">
+                {site.instagramHandle} ↗
+              </a>
+              <a href={links.catalogHome} target="_blank" rel="noopener">
+                Catálogo online ↗
+              </a>
+            </nav>
+          </div>
+        </div>
+
+        <figure className={styles.owner}>
+          <span className={styles.disc} aria-hidden="true" />
+          <Image
+            src="/images/dono/costas.webp"
+            alt="Dono da loja de costas, com ERICH SUPPLEMENTS escrito na camiseta"
+            width={756}
+            height={1016}
+            sizes="(max-width: 860px) 70vw, 32vw"
+          />
+        </figure>
+      </div>
+
+      <div className={styles.bar}>
+        <p>
+          © <CurrentYear /> {site.name}. Todos os direitos reservados.
+        </p>
+        <a href="#topo">Voltar ao topo ↑</a>
+      </div>
     </footer>
   );
 }

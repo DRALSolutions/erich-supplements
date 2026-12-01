@@ -1,62 +1,56 @@
-import { heroStats, links } from "@/data/site";
-import { Button, ButtonGroup } from "@/components/ui/Button/Button";
-import { TubAnchor } from "@/components/three/TubAnchor";
-import { cx } from "@/lib/cx";
+import Image from "next/image";
+import { heroPhoto, links, site } from "@/data/site";
+import { PhotoSlot } from "@/components/ui/PhotoSlot/PhotoSlot";
 import styles from "./Hero.module.css";
 
+const notes = [
+  { n: "01", title: "Loja física", text: `${site.address.street} · ${site.address.unit}, ${site.address.city}` },
+  { n: "02", title: "Só originais", text: "As melhores marcas, com procedência e nota." },
+  { n: "03", title: "Entrega na região", text: "Peça pelo catálogo ou WhatsApp e receba em casa." },
+] as const;
+
+/** Hero tipográfico: frase gigante com fotos nas linhas + notas. */
 export function Hero() {
   return (
     <section className={styles.hero} id="inicio">
-      <div className={styles.grid} aria-hidden="true" />
-      <div className={styles.glow} aria-hidden="true" />
-
-      <div className={styles.top}>
-        <p className={styles.tag}>
-          <span className={styles.dot} /> Porciúncula/RJ · Loja física + entrega
-        </p>
-        <p className={styles.scroll} aria-hidden="true">
-          Role <span>↓</span>
-        </p>
-      </div>
-
-      <h1 className={styles.title} aria-label="Mais força. Mais resultado.">
+      <h1 className={styles.title}>
         <span className={styles.line}>
-          <span>Mais</span>
-          <span>força.</span>
+          Treino
+          <span className={styles.pill} aria-hidden="true">
+            <Image src="/images/loja-hero.webp" alt="" fill sizes="30vw" priority />
+          </span>
+          sério
         </span>
-        <span className={cx(styles.line, styles.outline)}>
-          <span>Mais</span>
-          <span>resultado.</span>
+        <span className={styles.line}>
+          pede
+          <span className={`${styles.pill} ${styles.pillSmall}`} aria-hidden="true">
+            <Image src="/images/categorias/whey-morango.webp" alt="" fill sizes="20vw" priority />
+          </span>
+          suplemento
+        </span>
+        <span className={styles.line}>
+          sério.
+          <a className={styles.go} href={links.catalog} target="_blank" rel="noopener">
+            <span>Ver catálogo</span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </span>
       </h1>
 
-      {/* ponto de parada do pote 3D */}
-      <TubAnchor className={styles.anchor} u={0.395} screenY={0.56} />
-
-      <div className={styles.bottom}>
-        <div className={styles.intro}>
-          <p>Suplementos de qualidade com atendimento de quem treina. As melhores marcas em um só lugar.</p>
-          <ButtonGroup>
-            <Button href={links.catalog} external>
-              Comprar agora <span aria-hidden="true">↗</span>
-            </Button>
-            <Button href="#destaques" variant="ghost">
-              Ver produtos
-            </Button>
-          </ButtonGroup>
-        </div>
-        <ul className={styles.stats}>
-          {heroStats.map((stat) => (
-            <li key={stat.label}>
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <p className={styles.hint} aria-hidden="true">
-        Arraste o pote para girar · clique para abrir
-      </p>
+      <ul className={styles.notes}>
+        {notes.map((note) => (
+          <li key={note.n}>
+            <span className={styles.n}>({note.n})</span>
+            <strong>{note.title}</strong>
+            <p>{note.text}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
+}
+
+/** Foto grande da loja logo abaixo do hero, de ponta a ponta. */
+export function HeroPhoto() {
+  return <PhotoSlot photo={heroPhoto} className={styles.bigPhoto} sizes="100vw" priority />;
 }

@@ -6,12 +6,14 @@
   padding: 0.95rem 1.6rem;
   border-radius: 999px;
   font-family: var(--f-display);
+  font-style: italic;
   font-stretch: 112%;
   font-weight: 800;
-  font-size: 0.92rem;
-  letter-spacing: 0.02em;
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   border: 1.5px solid transparent;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     transform 0.25s var(--ease),
@@ -37,14 +39,14 @@
   background: var(--green-hi);
 }
 .ghost {
-  border-color: var(--line);
+  border-color: currentColor;
   color: inherit;
-  background: rgba(245, 244, 233, 0.04);
-  backdrop-filter: blur(8px);
+  background: transparent;
 }
 .ghost:hover {
   border-color: var(--green);
-  color: var(--green);
+  background: var(--green);
+  color: var(--ink);
 }
 .dark {
   background: var(--ink);
@@ -52,6 +54,16 @@
 }
 .dark:hover {
   background: #1f241f;
+}
+/* contorno verde (para fundos claros) */
+.outline {
+  border-color: var(--green);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.16em;
+}
+.outline:hover {
+  background: var(--green);
 }
 
 /* tamanhos */

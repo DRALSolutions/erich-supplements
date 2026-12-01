@@ -3,13 +3,13 @@ import { cx } from "@/lib/cx";
 import styles from "./Section.module.css";
 
 type SectionProps = ComponentProps<"section"> & {
-  /** dark = fundo preto · cream = fundo creme (destaques em verde escuro) */
-  tone?: "dark" | "cream";
+  /** paper = papel claro (padrão) · stone = papel um tom mais escuro · ink = preto */
+  tone?: "paper" | "stone" | "ink";
   /** Remove o espaçamento de cima (para colar na seção anterior). */
   tight?: boolean;
 };
 
-export function Section({ tone = "dark", tight, className, ...props }: SectionProps) {
+export function Section({ tone = "paper", tight, className, ...props }: SectionProps) {
   return (
     <section {...props} className={cx(styles.section, styles[tone], tight && styles.tight, className)} />
   );

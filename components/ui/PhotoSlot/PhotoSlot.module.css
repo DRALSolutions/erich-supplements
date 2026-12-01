@@ -1,0 +1,45 @@
+.slot {
+  position: relative;
+  overflow: hidden;
+  background: var(--grey);
+}
+.slot img {
+  object-fit: cover;
+  transition: transform 1s var(--ease);
+}
+.slot:hover img {
+  transform: scale(1.05);
+}
+
+/* marcador enquanto a foto não chega */
+.empty {
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(135deg, rgba(17, 17, 17, 0.045) 0 2px, transparent 2px 14px),
+    var(--grey);
+  outline: 1.5px dashed rgba(17, 17, 17, 0.25);
+  outline-offset: -16px;
+}
+.empty figcaption {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 1rem;
+  text-align: center;
+  font-family: var(--f-sans);
+  color: #6b6b66;
+}
+.icon {
+  font-size: 2rem;
+  line-height: 1;
+  color: #9a9a94;
+}
+.empty strong {
+  color: #111;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.empty figcaption span:last-child {
+  font-size: 0.78rem;
+}

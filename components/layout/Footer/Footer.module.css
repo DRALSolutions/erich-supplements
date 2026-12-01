@@ -1,25 +1,140 @@
 .footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 34vw);
+  align-items: end;
+  gap: 2rem;
+  padding: clamp(4rem, 8vw, 6.5rem) var(--pad) 0;
+}
+
+/* nome gigante: ERICH preto, SUPPLEMENTS verde */
+.brand {
+  display: grid;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-stretch: 112%;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  line-height: 0.82;
+  font-size: clamp(3.5rem, 11vw, 11rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.brand span:last-child {
+  color: var(--green);
+  font-size: 0.5em;
+  letter-spacing: -0.03em;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
+  padding: 2rem 0 clamp(3rem, 6vw, 5rem);
+  border-top: 1px solid var(--line-ink);
+  font-size: 0.95rem;
+}
+.cols h3 {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-stretch: 112%;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: 1.05rem;
+  margin-bottom: 0.9rem;
+}
+.cols address,
+.cols ul {
+  color: var(--muted-ink);
+  line-height: 1.8;
+  margin-bottom: 0.75rem;
+}
+.cols strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.cols a {
+  display: block;
+  width: fit-content;
+  font-weight: 600;
+  line-height: 2;
+  border-bottom: 1.5px solid transparent;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.cols a:hover {
+  color: var(--green-ink);
+  border-color: var(--green);
+}
+
+/* dono de costas com disco verde atrás */
+.owner {
+  position: relative;
+  align-self: end;
+  justify-self: center;
+  width: 100%;
+  max-width: 460px;
+}
+.owner img {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+.disc {
+  position: absolute;
+  left: 50%;
+  top: 14%;
+  width: 92%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3ad626, #0cb602 55%, #078f00);
+}
+
+/* barra final */
+.bar {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding: 2.5rem var(--pad);
-  border-top: 1px solid var(--line);
+  gap: 1rem;
+  padding: 1.25rem var(--pad);
+  background: var(--ink);
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 }
-.logo {
-  width: 120px;
-}
-.links {
-  display: flex;
-  gap: 1.5rem;
-}
-.links a {
+.bar a {
   color: var(--cream);
-  font-weight: 500;
+  font-weight: 600;
 }
-.links a:hover {
+.bar a:hover {
   color: var(--green);
+}
+
+@media (max-width: 1100px) {
+  .cols {
+    grid-template-columns: repeat(2, auto);
+  }
+}
+@media (max-width: 860px) {
+  .main {
+    grid-template-columns: 1fr;
+  }
+  .owner {
+    max-width: 340px;
+  }
+}
+@media (max-width: 560px) {
+  .cols {
+    grid-template-columns: 1fr;
+  }
 }

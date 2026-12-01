@@ -11,6 +11,30 @@ export const links = {
   maps: "https://www.google.com/maps/search/?api=1&query=Rua+Schwartz+Vieira+292+Porci%C3%BAncula+RJ",
 } as const;
 
+/**
+ * Códigos das categorias do catálogo (vercatalogo). Para achar um código novo:
+ * abra o catálogo, marque a categoria no filtro e copie o valor de "categoria=" da URL.
+ */
+export const catalogCategories = {
+  whey: "OELbej",
+  creatina: "OQLGgy",
+  creatinaGummy: "VBeXvD",
+  preTreino: "VpQNK0",
+  barrinhas: "OeNmj5",
+  pastaDeAmendoim: "ODbZe6",
+  bebidas: "wqpWk0",
+  alfajor: "OKv9MY",
+} as const;
+
+/** Link do catálogo já filtrado por uma ou mais categorias. */
+export function catalogFor(...ids: string[]) {
+  const params = new URLSearchParams({ q: "" });
+  ids.forEach((id) => params.append("categoria", id));
+  params.append("pmin", "");
+  params.append("pmax", "");
+  return `${links.catalogHome}?${params}`;
+}
+
 export const site = {
   name: "Erich Supplements",
   title: "Erich Supplements | Suplementos em Porciúncula/RJ",
@@ -25,63 +49,61 @@ export const site = {
   },
 } as const;
 
-export const navItems = [
-  { href: "#pote", label: "O pote" },
-  { href: "#categorias", label: "Categorias" },
-  { href: "#destaques", label: "Produtos" },
-  { href: "#loja", label: "A loja" },
-  { href: "#visite", label: "Horários" },
-] as const;
-
-export const heroStats = [
-  { value: "100%", label: "originais" },
-  { value: "5+", label: "marcas top" },
-  { value: "Entrega", label: "na região" },
-] as const;
-
-export const brands = ["Integralmédica", "Max Titanium", "Dark Wolf", "Dux Nutrition", "Atlhetica"] as const;
-
-export const insideNutrition = {
-  chips: [
-    { value: "26g", label: "proteína" },
-    { value: "5,8g", label: "BCAAs" },
-    { value: "120", label: "kcal" },
-    { value: "0g", label: "glúten" },
-  ],
-  /** Rótulos presos ao pote 3D (u = volta do rótulo, v = altura; 0–1). */
-  callouts: [
-    { side: "left", u: 0.612, v: 0.25, text: "120 kcal por dose" },
-    { side: "left", u: 0.612, v: 0.383, text: "26g de proteína" },
-    { side: "right", u: 0.788, v: 0.315, text: "Só 2,4g de açúcares" },
-    { side: "right", u: 0.752, v: 0.888, text: "Não contém glúten" },
-  ],
-} as const;
-
 export type Category = {
   title: string[];
   description: string;
   href: string;
-  variant?: "big" | "wide" | "green";
+  /** Foto que preenche o card inteiro. `position` = parte da foto que fica visível no recorte. */
+  image: { src: string; alt: string; position?: string };
+  variant?: "big" | "wide";
 };
 
 export const categories: Category[] = [
   {
     title: ["Whey", "Protein"],
     description: "Proteína pura para recuperação e ganho de massa magra.",
-    href: links.catalog,
+    href: catalogFor(catalogCategories.whey),
+    image: {
+      src: "/images/categorias/whey-morango.webp",
+      alt: "Pote de Whey 100% Pure sabor morango com morangos e respingos de leite",
+      position: "center 45%",
+    },
     variant: "big",
   },
-  { title: ["Creatina"], description: "Mais força e desempenho no treino.", href: links.catalogHome },
+  {
+    title: ["Creatina"],
+    description: "Mais força e desempenho no treino.",
+    href: catalogFor(catalogCategories.creatina, catalogCategories.creatinaGummy),
+    image: {
+      src: "/images/categorias/creatina.webp",
+      alt: "Mão servindo creatina Max Titanium com pó subindo sobre os potes",
+      position: "center 62%",
+    },
+  },
   {
     title: ["Pré-treino"],
     description: "Foco e energia do início ao fim.",
-    href: links.catalogHome,
-    variant: "green",
+    href: catalogFor(catalogCategories.preTreino),
+    image: {
+      src: "/images/categorias/pre-treino.webp",
+      alt: "Mãos segurando um pote de gomas de energia contra o céu azul",
+      position: "center 40%",
+    },
   },
   {
     title: ["Snacks proteicos"],
     description: "Barrinhas, pastas e bebidas com muito sabor e proteína.",
-    href: links.catalogHome,
+    href: catalogFor(
+      catalogCategories.barrinhas,
+      catalogCategories.pastaDeAmendoim,
+      catalogCategories.bebidas,
+      catalogCategories.alfajor,
+    ),
+    image: {
+      src: "/images/categorias/snacks.webp",
+      alt: "Caixa aberta de barrinhas de proteína Bold de vários sabores",
+      position: "center 42%",
+    },
     variant: "wide",
   },
 ];
@@ -93,11 +115,25 @@ export type Product = {
   info: string;
   image: { src: string; alt: string; width: number; height: number };
   href: string;
-  /** Card onde o pote 3D "pousa" (apenas um). */
-  is3d?: boolean;
+  /** Produto em destaque (card grande). */
+  featured?: boolean;
 };
 
 export const products: Product[] = [
+  {
+    tag: "Mais vendido",
+    brand: "Dark Wolf Nutrition",
+    name: "Whey 100% Pure",
+    info: "26g de proteína · 5,8g de BCAAs · 900g",
+    image: {
+      src: "/images/produtos/darkwolf-whey-pure.webp",
+      alt: "Pote de Whey 100% Pure Dark Wolf 900g sabor cookies",
+      width: 600,
+      height: 824,
+    },
+    href: links.catalog,
+    featured: true,
+  },
   {
     tag: "Isolado",
     brand: "Dux Human Health",
@@ -110,20 +146,6 @@ export const products: Product[] = [
       height: 824,
     },
     href: links.catalog,
-  },
-  {
-    tag: "Whey · 3D",
-    brand: "Dark Wolf Nutrition",
-    name: "Whey 100% Pure",
-    info: "26g de proteína · 5,8g de BCAAs · 900g",
-    image: {
-      src: "/images/produtos/darkwolf-whey-pure.webp",
-      alt: "Pote de Whey 100% Pure Dark Wolf 900g sabor cookies",
-      width: 600,
-      height: 824,
-    },
-    href: links.catalog,
-    is3d: true,
   },
   {
     tag: "Refil",
@@ -153,12 +175,6 @@ export const products: Product[] = [
   },
 ];
 
-export const storeHighlights = [
-  "Produtos originais e com procedência",
-  "Atendimento personalizado",
-  "As principais marcas em um só lugar",
-] as const;
-
 /** days: 0 = domingo … 6 = sábado */
 export const openingHours = [
   { days: [1, 2, 3, 4], label: "Segunda a quinta", hours: "9h – 16h" },
@@ -166,3 +182,22 @@ export const openingHours = [
   { days: [6], label: "Sábado", hours: "9h – 13h" },
   { days: [0], label: "Domingo", hours: "Fechado", closed: true },
 ] as const;
+
+/**
+ * Fotos da loja. Para colocar uma foto: salve o arquivo em public/images/loja/
+ * e preencha `src` (ex.: "/images/loja/fachada.webp"). Sem `src` aparece um marcador no lugar.
+ */
+export type StorePhoto = { label: string; alt: string; src?: string };
+
+/** Foto grande logo abaixo do hero (de ponta a ponta). Ideal: horizontal, boa resolução. */
+export const heroPhoto: StorePhoto = {
+  label: "Foto principal da loja (horizontal)",
+  alt: "Interior da loja Erich Supplements",
+};
+
+/** Galeria "Por dentro da loja": 1 foto larga + 2 grandes lado a lado (todas de ponta a ponta). */
+export const galleryPhotos: StorePhoto[] = [
+  { label: "Ambiente geral (horizontal)", alt: "Ambiente geral da loja" },
+  { label: "Prateleiras de suplementos", alt: "Prateleiras com suplementos" },
+  { label: "Atendimento no balcão", alt: "Atendimento no balcão da loja" },
+];

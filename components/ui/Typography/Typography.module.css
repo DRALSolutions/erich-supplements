@@ -1,46 +1,41 @@
 .title {
+  display: grid;
   font-family: var(--f-display);
-  font-stretch: 125%;
+  font-style: italic;
+  font-stretch: 112%;
   font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: -0.02em;
-  font-size: clamp(2.4rem, 5.4vw, 5.4rem);
-  line-height: 0.92;
+  letter-spacing: -0.035em;
+  font-size: clamp(2.6rem, 6.4vw, 6.6rem);
+  line-height: 0.88;
 }
 .title em {
   font-style: italic;
-  font-stretch: 100%;
   color: var(--accent);
 }
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 1.25rem;
-}
-.eyebrow::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: currentColor;
+.thin {
+  font-weight: 200;
+  letter-spacing: -0.02em;
+  font-size: 0.72em;
+  line-height: 1;
 }
 
 .lead {
-  font-size: 1.15rem;
-  color: var(--muted);
+  font-size: 1.12rem;
+  color: var(--muted-ink);
   max-width: 34rem;
 }
 
 .link {
-  font-weight: 600;
-  color: var(--accent);
-  border-bottom: 1.5px solid currentColor;
-  padding-bottom: 2px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 2px solid var(--green);
+  padding-bottom: 4px;
+  transition: color 0.2s;
+}
+.link:hover {
+  color: var(--green-ink);
 }

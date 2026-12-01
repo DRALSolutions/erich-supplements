@@ -3,7 +3,7 @@ import { cx } from "@/lib/cx";
 import styles from "./Button.module.css";
 
 type ButtonProps = ComponentProps<"a"> & {
-  variant?: "primary" | "ghost" | "dark";
+  variant?: "primary" | "ghost" | "dark" | "outline";
   size?: "sm" | "md" | "lg";
   block?: boolean;
   /** Abre em nova aba (links externos). */

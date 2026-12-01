@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { openingHours } from "@/data/site";
 import { cx } from "@/lib/cx";
-import styles from "./Visit.module.css";
+import styles from "./Info.module.css";
 
 const subscribe = () => () => {};
 
