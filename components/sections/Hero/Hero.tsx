@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { heroPhoto, links, site } from "@/data/site";
 import { PhotoSlot } from "@/components/ui/PhotoSlot/PhotoSlot";
+import { HeroFluid } from "@/components/effects/HeroFluid";
+import { HeroProducts } from "./HeroProducts";
 import styles from "./Hero.module.css";
 
 const notes = [
@@ -9,27 +11,40 @@ const notes = [
   { n: "03", title: "Entrega na região", text: "Peça pelo catálogo ou WhatsApp e receba em casa." },
 ] as const;
 
+/** Palavra quebrada em letras (cada uma pode ser empurrada pela "água" da hero). */
+function Chars({ text }: { text: string }) {
+  return (
+    <span className={styles.word}>
+      {[...text].map((c, i) => (
+        <span key={i} className={styles.char} data-ink-char>
+          {c}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 /** Hero tipográfico: frase gigante com fotos nas linhas + notas. */
 export function Hero() {
   return (
     <section className={styles.hero} id="inicio">
-      <h1 className={styles.title}>
+      <HeroFluid className={styles.fluid} />
+      <h1 className={styles.title} data-ink-text>
         <span className={styles.line}>
-          Treino
+          <Chars text="Suplementos" />
           <span className={styles.pill} aria-hidden="true">
             <Image src="/images/loja-hero.webp" alt="" fill sizes="30vw" priority />
           </span>
-          sério
         </span>
         <span className={styles.line}>
-          pede
           <span className={`${styles.pill} ${styles.pillSmall}`} aria-hidden="true">
             <Image src="/images/categorias/whey-morango.webp" alt="" fill sizes="20vw" priority />
           </span>
-          suplemento
+          <Chars text="originais" />
         </span>
         <span className={styles.line}>
-          sério.
+          <Chars text="pra" />
+          <Chars text="treinar." />
           <a className={styles.go} href={links.catalog} target="_blank" rel="noopener">
             <span>Ver catálogo</span>
             <span aria-hidden="true">↗</span>
@@ -37,7 +52,10 @@ export function Hero() {
         </span>
       </h1>
 
-      <ul className={styles.notes}>
+      {/* potes de verdade em profundidades diferentes: mostram de cara o que a loja vende */}
+      <HeroProducts />
+
+      <ul className={styles.notes} data-ink-text>
         {notes.map((note) => (
           <li key={note.n}>
             <span className={styles.n}>({note.n})</span>

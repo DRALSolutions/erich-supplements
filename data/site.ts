@@ -35,6 +35,14 @@ export function catalogFor(...ids: string[]) {
   return `${links.catalogHome}?${params}`;
 }
 
+/**
+ * Link direto de um produto no catálogo. O código é o final da URL da página do produto
+ * (ex.: .../produto/dark-wolf-whey-100-cookies -> "dark-wolf-whey-100-cookies").
+ */
+export function catalogProduct(slug: string) {
+  return `${links.catalogHome}produto/${slug}`;
+}
+
 export const site = {
   name: "Erich Supplements",
   title: "Erich Supplements | Suplementos em Porciúncula/RJ",
@@ -131,7 +139,7 @@ export const products: Product[] = [
       width: 600,
       height: 824,
     },
-    href: links.catalog,
+    href: catalogProduct("dark-wolf-whey-100-cookies"),
     featured: true,
   },
   {
@@ -145,7 +153,7 @@ export const products: Product[] = [
       width: 600,
       height: 824,
     },
-    href: links.catalog,
+    href: catalogProduct("dux-whey-isolado-chocolate-branco-900g"),
   },
   {
     tag: "Refil",
@@ -158,7 +166,7 @@ export const products: Product[] = [
       width: 600,
       height: 824,
     },
-    href: links.catalog,
+    href: catalogProduct("dark-wolf-whey-evolut-doce-de-leite"),
   },
   {
     tag: "Concentrado",
@@ -171,7 +179,7 @@ export const products: Product[] = [
       width: 600,
       height: 824,
     },
-    href: links.catalog,
+    href: catalogProduct("dux-whey-concentrado-chocolate-branco-900g"),
   },
 ];
 
@@ -200,4 +208,21 @@ export const galleryPhotos: StorePhoto[] = [
   { label: "Ambiente geral (horizontal)", alt: "Ambiente geral da loja" },
   { label: "Prateleiras de suplementos", alt: "Prateleiras com suplementos" },
   { label: "Atendimento no balcão", alt: "Atendimento no balcão da loja" },
+];
+
+/**
+ * Produtos personalizados da marca (seção "A loja", abaixo do texto).
+ * Para colocar uma foto: salve em public/images/personalizados/ e preencha `src`.
+ * Sem `src` aparece um marcador no lugar.
+ */
+export const brandProducts: (StorePhoto & { name: string })[] = [
+  {
+    name: "Camiseta Erich",
+    label: "Camiseta Erich",
+    alt: "Camiseta preta Erich Supplements: frente com o E verde e costas com ERICH SUPPLEMENTS na vertical",
+    src: "/images/personalizados/camiseta-erich-original.webp",
+  },
+  { name: "Produto 2", label: "Produto 2", alt: "Produto personalizado Erich Supplements" },
+  { name: "Produto 3", label: "Produto 3", alt: "Produto personalizado Erich Supplements" },
+  { name: "Produto 4", label: "Produto 4", alt: "Produto personalizado Erich Supplements" },
 ];

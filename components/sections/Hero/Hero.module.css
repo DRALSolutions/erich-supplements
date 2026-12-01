@@ -5,8 +5,117 @@
   flex-direction: column;
   justify-content: space-between;
   padding: calc(var(--header-h) + clamp(1.5rem, 4vh, 3rem)) var(--pad) 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background: var(--white);
   color: #111;
+}
+/* tinta (WebGL) por cima do texto; o mouse é ouvido na seção.
+   As letras sob a tinta são redesenhadas em branco pelo próprio efeito. */
+.fluid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* sem z-index aqui, para as fotos/botão poderem ficar acima da tinta */
+.title,
+.notes {
+  position: relative;
+}
+/* potes espalhados em profundidades diferentes.
+   Os do fundo ficam atrás do título (z-index negativo dentro da hero isolada),
+   o da frente fica acima da tinta. */
+.products {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tub {
+  position: absolute;
+  display: block;
+  aspect-ratio: 600 / 824;
+  will-change: translate;
+}
+.tub img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: bob 6s ease-in-out infinite;
+}
+/* bem na frente: grande, nítido, acima da tinta */
+.tubFront {
+  z-index: 3;
+  right: 3%;
+  bottom: 14%;
+  height: min(40vh, 26vw);
+  rotate: 6deg;
+}
+.tubFront img {
+  filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.28));
+}
+/* meio: atrás do título, um pouco desfocado */
+.tubMid {
+  z-index: -1;
+  right: 9%;
+  top: 11%;
+  height: min(24vh, 17vw);
+  rotate: -9deg;
+}
+.tubMid img {
+  filter: blur(1.5px) drop-shadow(0 14px 16px rgba(0, 0, 0, 0.16));
+  animation-delay: -2s;
+}
+/* fundo */
+.tubBack {
+  z-index: -1;
+  left: 4%;
+  bottom: 15%;
+  height: min(24vh, 17vw);
+  rotate: -12deg;
+  opacity: 0.9;
+}
+.tubBack img {
+  filter: blur(2.5px);
+  animation-delay: -3.5s;
+}
+/* bem lá no fundo */
+.tubFar {
+  z-index: -1;
+  left: 9%;
+  top: 13%;
+  height: min(14vh, 11vw);
+  rotate: -16deg;
+  opacity: 0.75;
+}
+.tubFar img {
+  filter: blur(4px);
+  animation-delay: -1s;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* palavras quebradas em letras (para a água empurrar) */
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.char {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* fotos e botão ficam por cima da tinta */
+.pill,
+.go {
+  position: relative;
+  z-index: 3;
 }
 
 /* ---------- frase gigante ---------- */
@@ -15,21 +124,26 @@
   font-family: var(--f-cond);
   font-weight: 400;
   text-transform: uppercase;
-  font-size: clamp(3.4rem, 9.4vw, 11.5rem);
+  font-size: clamp(3.4rem, 6.9vw, 8.6rem);
   line-height: 0.92;
   letter-spacing: -0.005em;
   margin-block: auto;
+  /* bloco centralizado; os potes ficam nos cantos em volta */
+  align-self: center;
+  justify-items: center;
+  text-align: center;
 }
 .line {
   display: flex;
+  justify-content: center;
   align-items: center;
   flex-wrap: wrap;
   gap: 0 0.22em;
-  animation: rise 0.9s var(--ease) both;
+  /* "backwards": depois da animação a linha fica sem transform, assim fotos/botão ficam acima da tinta */
+  animation: rise 0.9s var(--ease) backwards;
 }
 .line:nth-child(2) {
   animation-delay: 0.08s;
-  justify-content: flex-end;
 }
 .line:nth-child(3) {
   animation-delay: 0.16s;
@@ -139,12 +253,44 @@
   .title {
     font-size: 17vw;
     row-gap: 0.08em;
+    width: 100%;
+  }
+  /* celular: potes numa faixa própria entre o título e as notas */
+  .products {
+    position: relative;
+    inset: auto;
+    height: 30vh;
+    margin-top: 1.5rem;
+  }
+  .tubFront {
+    /* centralizado sem "translate" (o paralaxe do mouse usa essa propriedade) */
+    left: calc(50% - 30vh * 600 / 824 / 2);
+    right: auto;
+    top: auto;
+    bottom: 0;
+    height: 100%;
+  }
+  .tubMid {
+    left: 4%;
+    right: auto;
+    top: 18%;
+    height: 58%;
+  }
+  .tubBack {
+    left: auto;
+    right: 4%;
+    top: 22%;
+    bottom: auto;
+    height: 52%;
+  }
+  .tubFar {
+    display: none;
   }
   .line {
     row-gap: 0.08em;
   }
   .line:nth-child(2) {
-    justify-content: flex-start;
+    justify-content: center;
   }
   .go span:first-child {
     font-size: 0.24em;

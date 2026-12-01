@@ -9,13 +9,15 @@ type Props = {
   /** Tamanho que a foto ocupa na tela (para o next/image escolher a resolução). */
   sizes?: string;
   priority?: boolean;
+  /** Texto pequeno do marcador (sem foto). */
+  note?: string;
 };
 
 /**
  * Espaço de foto da loja. Sem `src` mostra um marcador com o nome da foto
  * (para saber qual imagem vai em cada lugar); com `src` mostra a foto preenchendo o espaço.
  */
-export function PhotoSlot({ photo, className, sizes = "50vw", priority }: Props) {
+export function PhotoSlot({ photo, className, sizes = "50vw", priority, note = "Foto da loja em breve" }: Props) {
   return (
     <figure className={cx(styles.slot, !photo.src && styles.empty, className)}>
       {photo.src ? (
@@ -26,7 +28,7 @@ export function PhotoSlot({ photo, className, sizes = "50vw", priority }: Props)
             ◻
           </span>
           <strong>{photo.label}</strong>
-          <span>Foto da loja em breve</span>
+          <span>{note}</span>
         </figcaption>
       )}
     </figure>

@@ -86,8 +86,25 @@
 }
 .owner img {
   position: relative;
+  z-index: 1;
   width: 100%;
   height: auto;
+  /* sombra do corpo caindo sobre o disco verde (luz do alto à esquerda) */
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28)) drop-shadow(20px 14px 22px rgba(0, 40, 0, 0.32))
+    drop-shadow(42px 30px 50px rgba(0, 30, 0, 0.18));
+}
+/* sombra de contato onde o corpo encontra a barra preta */
+.owner::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 0;
+  width: 90%;
+  height: 9%;
+  translate: -50% 0;
+  background: radial-gradient(ellipse 50% 100% at 50% 100%, rgba(0, 0, 0, 0.45), transparent 75%);
+  pointer-events: none;
 }
 .disc {
   position: absolute;
