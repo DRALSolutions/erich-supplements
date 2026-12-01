@@ -1,26 +1,114 @@
-@import "tailwindcss";
+/* =========================================================
+   ERICH SUPPLEMENTS — estilos globais
+   Cores da marca: verde #0CB602 · creme #F5F4E9 · preto
+   Tipografia: Archivo (expandida, títulos) + Inter (texto)
+
+   Aqui ficam só tokens, reset e utilitários globais.
+   O visual de cada parte fica no .module.css do componente.
+   ========================================================= */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0b0d0b;
+  --bg-2: #121512;
+  --surface: #161a16;
+  --line: rgba(245, 244, 233, 0.1);
+  --cream: #f3f1e7;
+  --cream-2: #e8e5d8;
+  --ink: #0b0d0b;
+  --green: #0cb602;
+  --green-hi: #2bd61f;
+  --green-ink: #078f00;
+  --muted: #9aa096;
+  --muted-ink: #555a51;
+
+  /* cor de destaque (eyebrow, <em> dos títulos, links). Seções claras trocam para --green-ink */
+  --accent: var(--green);
+
+  --f-display: var(--font-archivo), "Arial Black", sans-serif;
+  --f-body: var(--font-inter), system-ui, sans-serif;
+
+  --pad: clamp(1.25rem, 4vw, 3.5rem);
+  --container: 1280px;
+  --radius: 22px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 84px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+}
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--f-body);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul {
+  list-style: none;
+}
+address {
+  font-style: normal;
+}
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------- pote 3D: estados controlados pelo TubScene ---------- */
+html.has-3d .tub-grab,
+html.has-3d .tub-grab * {
+  cursor: grab;
+}
+html.is-dragging,
+html.is-dragging * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+/* ---------- reveal (ativado pelo RevealObserver) ----------
+   Usa animation (e não transition) para não brigar com o hover dos cards. */
+[data-reveal]:not(.is-visible) {
+  opacity: 0;
+}
+[data-reveal].is-visible {
+  animation: reveal 0.9s var(--ease) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal]:not(.is-visible) {
+    opacity: 1;
+  }
+  [data-reveal].is-visible {
+    animation: none;
+  }
 }
