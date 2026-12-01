@@ -1,0 +1,27 @@
+.section {
+  position: relative;
+  padding: clamp(5rem, 11vw, 9rem) 0;
+}
+.tight {
+  padding-top: 0;
+}
+.dark {
+  background: var(--bg);
+}
+.cream {
+  --accent: var(--green-ink);
+  background: var(--cream);
+  color: var(--ink);
+}
+
+/* cabeçalho da seção (eyebrow + título) */
+.head {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
