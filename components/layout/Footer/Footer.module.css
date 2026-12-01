@@ -1,0 +1,25 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2.5rem var(--pad);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.logo {
+  width: 120px;
+}
+.links {
+  display: flex;
+  gap: 1.5rem;
+}
+.links a {
+  color: var(--cream);
+  font-weight: 500;
+}
+.links a:hover {
+  color: var(--green);
+}

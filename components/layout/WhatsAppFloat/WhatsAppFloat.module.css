@@ -1,0 +1,23 @@
+.float {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 30px -6px rgba(12, 182, 2, 0.55);
+  transition: transform 0.25s var(--ease);
+}
+.float:hover {
+  transform: scale(1.08);
+}
+.float svg {
+  width: 27px;
+  height: 27px;
+  fill: currentColor;
+}
