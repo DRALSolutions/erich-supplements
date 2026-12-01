@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { brandProducts } from "@/data/site";
 import { PhotoSlot } from "@/components/ui/PhotoSlot/PhotoSlot";
+import { TubShowcase } from "./TubShowcase";
 import styles from "./About.module.css";
 
 const stats = [
@@ -17,17 +17,7 @@ export function About() {
   return (
     <section className={styles.about} id="loja">
       <div className={styles.top}>
-        <figure className={styles.owner} data-reveal>
-          <span className={styles.glow} aria-hidden="true" />
-          <Image
-            className={styles.tub}
-            src="/images/personalizados/pote-erich-whey.webp"
-            alt="Pote de Whey Protein da Erich Supplements"
-            width={1070}
-            height={1470}
-            sizes="(max-width: 860px) 60vw, 28vw"
-          />
-        </figure>
+        <TubShowcase />
 
         <div className={styles.text}>
           <p className={styles.eyebrow} data-reveal>

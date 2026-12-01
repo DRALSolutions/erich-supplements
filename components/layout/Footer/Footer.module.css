@@ -89,9 +89,9 @@
   z-index: 1;
   width: 100%;
   height: auto;
-  /* sombra do corpo caindo sobre o disco verde (luz do alto à esquerda) */
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28)) drop-shadow(20px 14px 22px rgba(0, 40, 0, 0.32))
-    drop-shadow(42px 30px 50px rgba(0, 30, 0, 0.18));
+  /* luz verde do disco "contornando" o corpo + sombra curta sobre o disco */
+  filter: drop-shadow(0 0 1.5px rgba(120, 255, 90, 0.55)) drop-shadow(0 0 10px rgba(12, 182, 2, 0.35))
+    drop-shadow(10px 10px 14px rgba(0, 45, 0, 0.35));
 }
 /* sombra de contato onde o corpo encontra a barra preta */
 .owner::after {
@@ -115,6 +115,10 @@
   translate: -50% 0;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #3ad626, #0cb602 55%, #078f00);
+  /* o disco "emite" luz no fundo creme */
+  box-shadow:
+    0 0 60px rgba(12, 182, 2, 0.35),
+    0 0 140px rgba(12, 182, 2, 0.18);
 }
 
 /* barra final */
