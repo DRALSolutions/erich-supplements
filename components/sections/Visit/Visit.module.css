@@ -1,0 +1,105 @@
+.visit {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 1rem;
+}
+
+.card {
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.card h3 {
+  font-family: var(--f-display);
+  font-stretch: 125%;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 1.6rem;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+/* card verde (entregas) */
+.green {
+  --accent: var(--ink);
+  background: var(--green);
+  color: var(--ink);
+  border-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.green h3 + p {
+  margin-bottom: 1.5rem;
+  flex: 1;
+}
+
+/* card de endereço */
+.address address {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+
+/* horários */
+.hours {
+  display: grid;
+  gap: 0.5rem;
+}
+.hours li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.hours span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.hours strong {
+  font-family: var(--f-display);
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+.hours .closed strong {
+  color: var(--muted);
+}
+.hours .today {
+  border-color: var(--green);
+  background: rgba(12, 182, 2, 0.1);
+}
+.hours .today span {
+  color: var(--cream);
+}
+.hours .today span::after {
+  content: "Hoje";
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--ink);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1100px) {
+  .visit {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hoursCard {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 560px) {
+  .visit {
+    grid-template-columns: 1fr;
+  }
+  .hoursCard {
+    grid-column: auto;
+  }
+}

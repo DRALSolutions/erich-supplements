@@ -1,0 +1,130 @@
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(220px, auto);
+  gap: 1rem;
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.75rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition:
+    transform 0.4s var(--ease),
+    border-color 0.3s,
+    background-color 0.3s;
+}
+/* brilho verde que aparece no hover */
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: auto -30% -70% auto;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(12, 182, 2, 0.35), transparent 65%);
+  opacity: 0;
+  transition:
+    opacity 0.4s,
+    transform 0.6s var(--ease);
+}
+.tile:hover {
+  transform: translateY(-6px);
+  border-color: rgba(12, 182, 2, 0.6);
+}
+.tile:hover::before {
+  opacity: 1;
+  transform: translate(-15%, -15%);
+}
+
+.tile h3 {
+  position: relative;
+  font-family: var(--f-display);
+  font-stretch: 125%;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+  line-height: 0.95;
+  margin-bottom: 0.6rem;
+}
+.tile p {
+  position: relative;
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 22rem;
+}
+
+.num {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.go {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0.6;
+  transition:
+    transform 0.4s var(--ease),
+    opacity 0.3s;
+}
+.tile:hover .go {
+  transform: rotate(45deg);
+  opacity: 1;
+}
+
+/* variantes */
+.big {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.big h3 {
+  font-size: clamp(2.6rem, 5vw, 4.8rem);
+}
+.wide {
+  grid-column: span 2;
+}
+.green {
+  background: var(--green);
+  color: var(--ink);
+  border-color: transparent;
+}
+.green p,
+.green .num {
+  color: rgba(11, 13, 11, 0.7);
+}
+
+@media (max-width: 1100px) {
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+  .big,
+  .wide {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .big {
+    min-height: 300px;
+  }
+}
