@@ -23,9 +23,6 @@ export function About() {
         <TubShowcase />
 
         <div className={styles.text}>
-          <p className={styles.eyebrow} data-reveal>
-            A loja
-          </p>
           <h2 className={styles.title} data-reveal>
             Feita por <br />
             quem <em>treina.</em>
