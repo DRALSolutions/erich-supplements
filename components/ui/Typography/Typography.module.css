@@ -7,7 +7,7 @@
   text-transform: uppercase;
   letter-spacing: -0.035em;
   font-size: clamp(2.6rem, 6.4vw, 6.6rem);
-  line-height: 0.88;
+  line-height: 1;
 }
 .title em {
   font-style: italic;

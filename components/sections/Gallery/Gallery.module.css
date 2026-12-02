@@ -19,7 +19,7 @@
   font-weight: 400;
   text-transform: uppercase;
   font-size: clamp(3rem, 8vw, 8rem);
-  line-height: 0.85;
+  line-height: 1;
   max-width: 10ch;
 }
 .head p {
