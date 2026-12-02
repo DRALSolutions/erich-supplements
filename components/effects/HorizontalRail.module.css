@@ -33,8 +33,8 @@
     opacity 0.25s ease-out;
 }
 
-/* celular/tablet: sem prender; faixa que arrasta para o lado */
-@media (max-width: 860px) {
+/* tela muito baixa (celular deitado): sem prender; faixa que arrasta para o lado */
+@media (max-height: 499px) {
   .sticky {
     position: static;
     height: auto;
