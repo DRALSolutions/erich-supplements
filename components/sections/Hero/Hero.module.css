@@ -303,6 +303,10 @@
   .line {
     row-gap: 0.08em;
   }
+  /* a foto da 1ª linha não cabe ao lado de "SUPLEMENTOS" e ficava sozinha numa linha */
+  .line:first-child .pill {
+    display: none;
+  }
   .line:nth-child(2) {
     justify-content: center;
   }

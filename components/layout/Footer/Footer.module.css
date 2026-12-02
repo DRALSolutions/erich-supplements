@@ -167,6 +167,10 @@
 @media (max-width: 860px) {
   .main {
     grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .cols {
+    padding-bottom: 1.5rem;
   }
   .owner {
     max-width: 340px;

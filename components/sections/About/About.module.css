@@ -251,8 +251,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .owner {
-    height: 62vh;
+    /* pote menor: não ocupa a tela inteira entre o texto e a Linha Erich */
+    height: min(46vh, 360px);
     order: 2;
+    margin-top: 1rem;
   }
   .stats li {
     padding-right: 0.75rem;
@@ -268,14 +270,23 @@
     height: var(--card-h);
   }
 }
+/* celular: os 3 números lado a lado, só número + rótulo (sem o texto longo) */
 @media (max-width: 480px) {
-  .stats {
-    grid-template-columns: minmax(0, 1fr);
+  .stats li {
+    padding: 1rem 0.5rem 0 0;
   }
-  .stats li,
   .stats li + li {
-    padding: 1rem 0;
-    border-left: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding-left: 0.75rem;
+  }
+  .stats strong {
+    font-size: 2.4rem;
+  }
+  .stats span {
+    margin-bottom: 0;
+    font-size: 0.85rem;
+    line-height: 1.25;
+  }
+  .stats p {
+    display: none;
   }
 }
