@@ -229,12 +229,21 @@ export const galleryPhotos: StorePhoto[] = [
  * Para colocar uma foto: salve em public/images/personalizados/ e preencha `src`.
  * Sem `src` aparece um marcador no lugar.
  */
-export const brandProducts: (StorePhoto & { name: string; /** inclinação da foto, em graus */ angle?: number })[] = [
+export type BrandProduct = StorePhoto & {
+  name: string;
+  /** inclinação da foto, em graus */
+  angle?: number;
+  /** card mais largo (foto deitada, ex.: camiseta frente e costas) */
+  wide?: boolean;
+};
+
+export const brandProducts: BrandProduct[] = [
   {
     name: "Camiseta Erich",
     label: "Camiseta Erich",
     alt: "Camiseta preta Erich Supplements: frente com o E verde e costas com ERICH SUPPLEMENTS na vertical",
     src: "/images/personalizados/camiseta-erich-branco.webp",
+    wide: true,
   },
   {
     name: "Coqueteleira Erich",

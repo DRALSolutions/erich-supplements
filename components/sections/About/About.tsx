@@ -1,9 +1,8 @@
 import Image from "next/image";
 import { brandProducts } from "@/data/site";
-import { PhotoSlot } from "@/components/ui/PhotoSlot/PhotoSlot";
 import { HorizontalRail } from "@/components/effects/HorizontalRail";
 import { TubShowcase } from "./TubShowcase";
-import { cx } from "@/lib/cx";
+import { BrandCard } from "./BrandCard";
 import styles from "./About.module.css";
 
 const stats = [
@@ -66,15 +65,8 @@ export function About() {
             sizes="(max-width: 860px) 45vw, 22vw"
           />
         </div>
-        {brandProducts.map((p) => (
-          <div
-            key={p.label}
-            className={cx(styles.brandItem, p.src && styles.brandFeature, p.angle != null && styles.tilted)}
-            style={p.angle != null ? ({ "--angle": `${p.angle}deg` } as React.CSSProperties) : undefined}
-          >
-            <PhotoSlot photo={p} className={styles.brandPhoto} note="Foto em breve" sizes="(max-width: 860px) 85vw, 60vw" />
-            <span>{p.name}</span>
-          </div>
+        {brandProducts.map((p, i) => (
+          <BrandCard key={p.label} product={p} index={i + 1} />
         ))}
       </HorizontalRail>
     </section>
