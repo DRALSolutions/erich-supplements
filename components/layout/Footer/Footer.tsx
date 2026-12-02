@@ -5,7 +5,7 @@ import styles from "./Footer.module.css";
 
 /** Rodapé: nome gigante, informações em colunas e o dono de costas (camiseta da marca). */
 export function Footer() {
-  const { street, unit, city } = site.address;
+  const { street, city } = site.address;
 
   return (
     <footer className={styles.footer}>
@@ -22,7 +22,7 @@ export function Footer() {
               <address>
                 {street}
                 <br />
-                {unit} · {city}
+                {city}
               </address>
               <a href={links.maps} target="_blank" rel="noopener">
                 Como chegar ↗
@@ -55,7 +55,12 @@ export function Footer() {
 
         <figure className={styles.owner}>
           <span className={styles.disc} aria-hidden="true" />
+          {/* sombra do corpo projetada só sobre o disco (recortada no formato dele) */}
+          <span className={styles.castShadow} aria-hidden="true">
+            <Image src="/images/dono/costas.webp" alt="" width={756} height={1016} sizes="(max-width: 860px) 70vw, 32vw" />
+          </span>
           <Image
+            className={styles.person}
             src="/images/dono/costas.webp"
             alt="Dono da loja de costas, com ERICH SUPPLEMENTS escrito na camiseta"
             width={756}
@@ -68,6 +73,12 @@ export function Footer() {
       <div className={styles.bar}>
         <p>
           © <CurrentYear /> {site.name}. Todos os direitos reservados.
+        </p>
+        <p className={styles.credit}>
+          Site por{" "}
+          <a href={links.dral} target="_blank" rel="noopener">
+            DRAL Solutions ↗
+          </a>
         </p>
         <a href="#topo">Voltar ao topo ↑</a>
       </div>

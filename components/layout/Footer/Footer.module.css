@@ -85,13 +85,28 @@
   max-width: 460px;
 }
 .owner img {
-  position: relative;
-  z-index: 1;
   width: 100%;
   height: auto;
-  /* luz verde do disco "contornando" o corpo + sombra curta sobre o disco */
-  filter: drop-shadow(0 0 1.5px rgba(120, 255, 90, 0.55)) drop-shadow(0 0 10px rgba(12, 182, 2, 0.35))
-    drop-shadow(10px 10px 14px rgba(0, 45, 0, 0.35));
+}
+.person {
+  position: relative;
+  z-index: 1;
+  /* só um contorno escuro bem leve para "assentar" o recorte no fundo */
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.22));
+}
+/* sombra projetada: silhueta escura, deslocada (luz do alto à esquerda),
+   recortada no formato do disco para não sujar o fundo creme.
+   O recorte usa as medidas do disco (topo 14%, largura 92%) na proporção da foto (756x1016). */
+.castShadow {
+  position: absolute;
+  inset: 0;
+  clip-path: ellipse(46% 34.2% at 50% 48.2%);
+  pointer-events: none;
+}
+.castShadow img {
+  translate: 9% 4%;
+  filter: brightness(0) blur(9px);
+  opacity: 0.55;
 }
 /* sombra de contato onde o corpo encontra a barra preta */
 .owner::after {
@@ -115,10 +130,6 @@
   translate: -50% 0;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #3ad626, #0cb602 55%, #078f00);
-  /* o disco "emite" luz no fundo creme */
-  box-shadow:
-    0 0 60px rgba(12, 182, 2, 0.35),
-    0 0 140px rgba(12, 182, 2, 0.18);
 }
 
 /* barra final */
@@ -139,6 +150,13 @@
 }
 .bar a:hover {
   color: var(--green);
+}
+/* crédito de quem fez o site */
+.credit a {
+  color: var(--green);
+}
+.credit a:hover {
+  color: var(--cream);
 }
 
 @media (max-width: 1100px) {

@@ -5,7 +5,7 @@ import styles from "./Info.module.css";
 
 /** Visite: faixa da marca no topo; palavra gigante + status ao vivo; à direita horários e endereço. */
 export function Info() {
-  const { street, unit, city } = site.address;
+  const { street, city } = site.address;
 
   return (
     <>
@@ -28,7 +28,7 @@ export function Info() {
           <address>
             {street}
             <br />
-            {unit} · {city}
+            {city}
           </address>
           <div className={styles.actions}>
             <a className={styles.primary} href={links.maps} target="_blank" rel="noopener">

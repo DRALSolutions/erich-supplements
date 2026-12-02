@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Archivo, DM_Sans, Inter } from "next/font/google";
 import { site } from "@/data/site";
+import { SmoothScroll } from "@/components/effects/SmoothScroll";
 import "./globals.css";
 
 // Archivo expandida (eixo de largura "wdth") para os títulos
@@ -41,7 +42,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={`${archivo.variable} ${inter.variable} ${anton.variable} ${dmSans.variable}`}>
-      <body>{children}</body>
+      <body>
+        <SmoothScroll>{children}</SmoothScroll>
+      </body>
     </html>
   );
 }

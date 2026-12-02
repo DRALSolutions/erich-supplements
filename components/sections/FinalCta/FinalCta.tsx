@@ -5,7 +5,7 @@ const contacts = [
   { label: "Chamar no WhatsApp", detail: "Resposta rápida", href: links.whatsapp, primary: true },
   { label: "Ver catálogo", detail: "Todos os produtos", href: links.catalogHome },
   { label: "Instagram", detail: site.instagramHandle, href: links.instagram },
-  { label: "Como chegar", detail: `${site.address.street} · ${site.address.unit}`, href: links.maps },
+  { label: "Como chegar", detail: `${site.address.street}, ${site.address.city}`, href: links.maps },
 ] as const;
 
 /** Fechamento escuro: frase grande à esquerda e lista de contatos à direita. */

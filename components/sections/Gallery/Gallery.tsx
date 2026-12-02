@@ -12,8 +12,13 @@ export function Gallery() {
       </header>
 
       <div className={styles.mosaic}>
-        {galleryPhotos.map((photo) => (
-          <PhotoSlot key={photo.label} photo={photo} className={styles.cell} sizes="(max-width: 760px) 100vw, 50vw" />
+        {galleryPhotos.map((photo, i) => (
+          <PhotoSlot
+            key={photo.label}
+            photo={photo}
+            className={styles.cell}
+            sizes={i === 0 ? "100vw" : "(max-width: 760px) 100vw, 50vw"}
+          />
         ))}
       </div>
     </section>

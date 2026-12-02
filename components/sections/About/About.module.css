@@ -1,7 +1,8 @@
 /* mesmo clima escuro da seção final ("Bora evoluir?") */
 .about {
   position: relative;
-  overflow: hidden;
+  /* "clip" em vez de "hidden": não quebra a parte presa da Linha Erich */
+  overflow: clip;
   padding: clamp(4rem, 8vw, 6.5rem) var(--pad) clamp(5rem, 10vw, 8rem);
   background: radial-gradient(120% 90% at 30% 20%, #1b1e1b 0%, #0d0f0d 55%, #060706 100%);
   color: #f4f4f1;
@@ -206,10 +207,9 @@
   color: rgba(244, 244, 241, 0.55);
 }
 
-/* ---------- Linha Erich: faixa de 4 cards ---------- */
+/* ---------- Linha Erich: rolagem lateral ---------- */
 .brand {
   margin-top: clamp(3rem, 6vw, 5rem);
-  padding-top: clamp(2rem, 4vw, 3rem);
   border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 .brandHead {
@@ -218,7 +218,6 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 0.5rem 1rem;
-  margin-bottom: 1.5rem;
 }
 .brandHead h3 {
   font-family: var(--f-cond);
@@ -234,42 +233,85 @@
 .brandHead p {
   color: rgba(244, 244, 241, 0.55);
 }
-.brandGrid {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(0.75rem, 1.5vw, 1.25rem);
-}
-/* camiseta ocupa 2 colunas: a foto (frente + costas) aparece inteira */
-.brandGrid li:first-child {
-  grid-column: span 2;
-}
-.brandGrid li > span {
+.brandItem > span {
   display: block;
   margin-top: 0.75rem;
   font-weight: 600;
+  font-size: 1.05rem;
 }
-.brandGrid .brandPhoto {
-  height: clamp(14rem, 22vw, 20rem);
-  border-radius: 14px;
+.brandItem .brandPhoto {
+  width: min(36vw, 560px);
+  height: min(58vh, 600px);
 }
-/* camiseta: foto em fundo branco */
-.brandGrid li:first-child .brandPhoto {
-  background: #fff;
+/* modelo de corpo inteiro no começo da faixa, apontando para os produtos */
+.brandLead {
+  position: relative;
+  align-self: flex-end;
+  /* pés na mesma linha dos nomes dos produtos */
+  height: calc(min(58vh, 600px) + 2.4rem);
+  margin-right: clamp(-3rem, -2vw, -1rem);
 }
-.brandGrid li:first-child .brandPhoto img {
+.brandLead img {
+  width: auto;
+  height: 100%;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.55));
+}
+/* sombra no chão */
+.brandLead::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 8%;
+  right: 30%;
+  bottom: -0.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent);
+}
+/* produto com foto: a foto inteira, com o fundo branco original, no formato dela (4:3) */
+.brandFeature .brandPhoto {
+  width: calc(min(58vh, 600px) * 1.3333);
+  background: #fefefe;
+  overflow: visible;
+  /* moldura verde deslocada atrás da foto */
+  box-shadow:
+    14px 14px 0 -2px #0b0d0b,
+    14px 14px 0 0 var(--green);
+}
+.brandFeature > span {
+  margin-top: calc(0.75rem + 14px);
+}
+/* borda fina verde colada no card (por cima da foto) */
+.brandFeature .brandPhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--green);
+  pointer-events: none;
+}
+.brandFeature .brandPhoto img {
   object-fit: contain;
 }
+/* produto em pé (coqueteleira): inclinado dentro do card, com sombra, para não ficar tão vertical */
+.tilted .brandPhoto img {
+  rotate: var(--angle, -20deg);
+  scale: 0.78;
+  filter: drop-shadow(14px 20px 18px rgba(0, 0, 0, 0.28));
+}
+.tilted .brandPhoto:hover img {
+  transform: rotate(4deg);
+  transition: transform 0.6s var(--ease);
+}
 /* marcadores (sem foto) adaptados ao fundo escuro */
-.brandGrid li:not(:first-child) .brandPhoto {
+.brandItem:not(.brandFeature) .brandPhoto {
   background:
     repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 14px),
     rgba(255, 255, 255, 0.04);
   outline-color: rgba(255, 255, 255, 0.2);
   outline-offset: -10px;
 }
-.brandGrid .brandPhoto figcaption,
-.brandGrid .brandPhoto figcaption strong {
+.brandItem .brandPhoto figcaption,
+.brandItem .brandPhoto figcaption strong {
   color: rgba(244, 244, 241, 0.75);
 }
 
@@ -287,14 +329,18 @@
   .stats li + li {
     padding-left: 0.75rem;
   }
-  .brandGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .brandItem .brandPhoto {
+    width: 70vw;
+    height: 60vw;
   }
-  .brandGrid li:first-child {
-    grid-column: 1 / -1;
+  .brandLead {
+    height: calc(60vw + 2.4rem);
   }
-  .brandGrid li:not(:first-child) .brandPhoto {
-    height: 9rem;
+  .brandFeature .brandPhoto {
+    width: calc(60vw * 1.3333);
+    box-shadow:
+      8px 8px 0 -2px #0b0d0b,
+      8px 8px 0 0 var(--green);
   }
 }
 @media (max-width: 480px) {

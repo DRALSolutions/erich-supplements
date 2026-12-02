@@ -8,6 +8,8 @@ export const links = {
   catalogHome: "https://erichsupplements.vercatalogo.online/",
   instagram: "https://www.instagram.com/erichsupplements/",
   whatsapp: "https://wa.me/message/2SSBLUJ5IKQDA1",
+  /** quem fez o site (crédito no rodapé) */
+  dral: "https://www.instagram.com/dralsolutions/",
   maps: "https://www.google.com/maps/search/?api=1&query=Rua+Schwartz+Vieira+292+Porci%C3%BAncula+RJ",
 } as const;
 
@@ -52,7 +54,6 @@ export const site = {
   logo: "/images/logo.webp",
   address: {
     street: "Rua Schwartz Vieira, 292",
-    unit: "Loja 5",
     city: "Porciúncula/RJ",
   },
 } as const;
@@ -200,14 +201,27 @@ export type StorePhoto = { label: string; alt: string; src?: string };
 /** Foto grande logo abaixo do hero (de ponta a ponta). Ideal: horizontal, boa resolução. */
 export const heroPhoto: StorePhoto = {
   label: "Foto principal da loja (horizontal)",
-  alt: "Interior da loja Erich Supplements",
+  alt: "Fachada da loja Erich Supplements em Porciúncula/RJ, com a vitrine aberta mostrando as prateleiras de suplementos",
+  src: "/images/loja-fachada.webp",
 };
 
 /** Galeria "Por dentro da loja": 1 foto larga + 2 grandes lado a lado (todas de ponta a ponta). */
 export const galleryPhotos: StorePhoto[] = [
-  { label: "Ambiente geral (horizontal)", alt: "Ambiente geral da loja" },
-  { label: "Prateleiras de suplementos", alt: "Prateleiras com suplementos" },
-  { label: "Atendimento no balcão", alt: "Atendimento no balcão da loja" },
+  {
+    label: "Ambiente geral (horizontal)",
+    alt: "Interior da loja Erich Supplements com prateleiras de whey, creatina e suplementos dos dois lados e o balcão ao fundo",
+    src: "/images/loja-interior.webp",
+  },
+  {
+    label: "Prateleiras de suplementos",
+    alt: "Prateleiras da loja com pacotes e potes de whey Max Titanium, e uma mão apontando para um dos potes",
+    src: "/images/loja-prateleiras.webp",
+  },
+  {
+    label: "Atendimento no balcão",
+    alt: "Balcão de atendimento da loja com barrinhas de proteína, e o letreiro Erich Supplements na parede ao fundo",
+    src: "/images/loja-balcao.webp",
+  },
 ];
 
 /**
@@ -215,14 +229,32 @@ export const galleryPhotos: StorePhoto[] = [
  * Para colocar uma foto: salve em public/images/personalizados/ e preencha `src`.
  * Sem `src` aparece um marcador no lugar.
  */
-export const brandProducts: (StorePhoto & { name: string })[] = [
+export const brandProducts: (StorePhoto & { name: string; /** inclinação da foto, em graus */ angle?: number })[] = [
   {
     name: "Camiseta Erich",
     label: "Camiseta Erich",
     alt: "Camiseta preta Erich Supplements: frente com o E verde e costas com ERICH SUPPLEMENTS na vertical",
-    src: "/images/personalizados/camiseta-erich-original.webp",
+    src: "/images/personalizados/camiseta-erich-branco.webp",
   },
-  { name: "Produto 2", label: "Produto 2", alt: "Produto personalizado Erich Supplements" },
-  { name: "Produto 3", label: "Produto 3", alt: "Produto personalizado Erich Supplements" },
-  { name: "Produto 4", label: "Produto 4", alt: "Produto personalizado Erich Supplements" },
+  {
+    name: "Coqueteleira Erich",
+    label: "Coqueteleira Erich",
+    alt: "Coqueteleira preta Erich Supplements com tampa verde e logo na lateral",
+    src: "/images/personalizados/coqueteleira-erich.webp",
+    angle: -24,
+  },
+  {
+    name: "Chaveiro porta-cápsulas Erich",
+    label: "Chaveiro porta-cápsulas Erich",
+    alt: "Chaveiro porta-cápsulas Erich Supplements: mini pote preto com tampa de rosca, argola e cápsulas dentro",
+    src: "/images/personalizados/chaveiro-erich.webp",
+    angle: 10,
+  },
+  {
+    name: "Boné Erich",
+    label: "Boné Erich",
+    alt: "Boné preto Erich Supplements com logo bordado em branco e verde e friso verde na aba",
+    src: "/images/personalizados/bone-erich.webp",
+    angle: -6,
+  },
 ];

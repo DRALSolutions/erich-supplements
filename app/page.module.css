@@ -1,0 +1,15 @@
+/* transição empilhada no final (só no computador):
+   a seção "Bora evoluir?" fica presa na tela e o rodapé sobe por cima, sem bordas arredondadas */
+@media (min-width: 861px) {
+  .endStack > section {
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  .endStack > footer {
+    position: relative;
+    z-index: 5;
+    box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.35);
+  }
+}

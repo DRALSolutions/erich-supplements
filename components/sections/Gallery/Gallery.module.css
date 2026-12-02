@@ -45,8 +45,12 @@
   .mosaic {
     grid-template-columns: minmax(0, 1fr);
   }
-  .cell,
-  .cell:first-child {
+  .cell {
     height: 70vh;
+  }
+  /* foto larga: no formato dela, sem cortar as laterais */
+  .cell:first-child {
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 }

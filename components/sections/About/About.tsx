@@ -1,6 +1,9 @@
+import Image from "next/image";
 import { brandProducts } from "@/data/site";
 import { PhotoSlot } from "@/components/ui/PhotoSlot/PhotoSlot";
+import { HorizontalRail } from "@/components/effects/HorizontalRail";
 import { TubShowcase } from "./TubShowcase";
+import { cx } from "@/lib/cx";
 import styles from "./About.module.css";
 
 const stats = [
@@ -44,22 +47,39 @@ export function About() {
         </div>
       </div>
 
-      <div className={styles.brand} data-reveal>
-        <div className={styles.brandHead}>
-          <h3>
-            Linha <em>Erich</em>
-          </h3>
-          <p>Produtos personalizados da loja</p>
+      {/* Linha Erich: fica presa na tela e os produtos passam para o lado enquanto rola */}
+      <HorizontalRail
+        className={styles.brand}
+        header={
+          <div className={styles.brandHead}>
+            <h3>
+              Linha <em>Erich</em>
+            </h3>
+            <p>Produtos personalizados da loja</p>
+          </div>
+        }
+      >
+        {/* modelo abrindo a vitrine: aponta para os produtos que vêm ao lado */}
+        <div className={styles.brandLead}>
+          <Image
+            src="/images/personalizados/modelo-apontando.webp"
+            alt="Modelo vestindo camiseta e bermuda Erich apontando para os produtos da Linha Erich"
+            width={763}
+            height={1410}
+            sizes="(max-width: 860px) 45vw, 22vw"
+          />
         </div>
-        <ul className={styles.brandGrid}>
-          {brandProducts.map((p) => (
-            <li key={p.label}>
-              <PhotoSlot photo={p} className={styles.brandPhoto} note="Foto em breve" sizes="(max-width: 860px) 50vw, 25vw" />
-              <span>{p.name}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+        {brandProducts.map((p) => (
+          <div
+            key={p.label}
+            className={cx(styles.brandItem, p.src && styles.brandFeature, p.angle != null && styles.tilted)}
+            style={p.angle != null ? ({ "--angle": `${p.angle}deg` } as React.CSSProperties) : undefined}
+          >
+            <PhotoSlot photo={p} className={styles.brandPhoto} note="Foto em breve" sizes="(max-width: 860px) 85vw, 60vw" />
+            <span>{p.name}</span>
+          </div>
+        ))}
+      </HorizontalRail>
     </section>
   );
 }

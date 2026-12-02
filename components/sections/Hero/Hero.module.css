@@ -210,6 +210,20 @@
   height: min(88vh, 900px);
 }
 
+/* transição empilhada (só no computador): hero presa, foto sobe por cima, sem bordas arredondadas */
+@media (min-width: 861px) {
+  .stack .hero {
+    position: sticky;
+    top: 0;
+  }
+  .stack .bigPhoto {
+    z-index: 5;
+    height: 100vh;
+    height: 100svh;
+    box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.18);
+  }
+}
+
 /* ---------- notas embaixo ---------- */
 .notes {
   display: grid;

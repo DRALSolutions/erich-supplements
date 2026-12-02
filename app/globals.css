@@ -50,7 +50,7 @@
   padding: 0;
 }
 html {
-  scroll-behavior: smooth;
+  /* rolagem suave fica a cargo do Lenis (components/effects/SmoothScroll) */
   scroll-padding-top: var(--header-h);
 }
 body {

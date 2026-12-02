@@ -6,7 +6,7 @@ import { HeroProducts } from "./HeroProducts";
 import styles from "./Hero.module.css";
 
 const notes = [
-  { n: "01", title: "Loja física", text: `${site.address.street} · ${site.address.unit}, ${site.address.city}` },
+  { n: "01", title: "Loja física", text: `${site.address.street}, ${site.address.city}` },
   { n: "02", title: "Só originais", text: "As melhores marcas, com procedência e nota." },
   { n: "03", title: "Entrega na região", text: "Peça pelo catálogo ou WhatsApp e receba em casa." },
 ] as const;
@@ -71,4 +71,17 @@ export function Hero() {
 /** Foto grande da loja logo abaixo do hero, de ponta a ponta. */
 export function HeroPhoto() {
   return <PhotoSlot photo={heroPhoto} className={styles.bigPhoto} sizes="100vw" priority />;
+}
+
+/**
+ * Transição empilhada: a hero fica parada (sticky) e a foto grande sobe por cima dela.
+ * O bloco limita até onde a hero fica presa.
+ */
+export function HeroStack() {
+  return (
+    <div className={styles.stack}>
+      <Hero />
+      <HeroPhoto />
+    </div>
+  );
 }
