@@ -1,0 +1,5 @@
+/* o catálogo usa uma barra de topo fixa um pouco mais baixa que a da home */
+.page {
+  --header-h: 72px;
+  background: var(--white);
+}
