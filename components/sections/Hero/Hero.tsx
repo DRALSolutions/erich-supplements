@@ -45,7 +45,7 @@ export function Hero() {
         <span className={styles.line}>
           <Chars text="pra" />
           <Chars text="treinar." />
-          <a className={styles.go} href={links.catalog} target="_blank" rel="noopener">
+          <a className={styles.go} href={links.catalog}>
             <span>Ver catálogo</span>
             <span aria-hidden="true">↗</span>
           </a>

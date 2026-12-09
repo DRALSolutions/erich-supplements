@@ -21,7 +21,7 @@ export function Products() {
         <h2 className={styles.title}>Mais pedidos</h2>
         <p className={styles.sub}>
           Os campeões da prateleira. Escolha um e abra direto no catálogo.
-          <a href={links.catalog} target="_blank" rel="noopener">
+          <a href={links.catalog}>
             Ver catálogo completo ↗
           </a>
         </p>
@@ -33,8 +33,6 @@ export function Products() {
             <li key={p.name} onPointerEnter={() => setActive(i)} onFocus={() => setActive(i)}>
               <a
                 href={p.href}
-                target="_blank"
-                rel="noopener"
                 className={cx(styles.row, i === active && styles.on)}
               >
                 <span className={styles.idx}>{String(i + 1).padStart(2, "0")}</span>

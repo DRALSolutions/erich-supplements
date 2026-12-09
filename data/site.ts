@@ -4,8 +4,8 @@
  */
 
 export const links = {
-  catalog: "https://erichsupplements.vercatalogo.online/?q=&categoria=OELbej&pmin=&pmax=",
-  catalogHome: "https://erichsupplements.vercatalogo.online/",
+  /** catálogo do próprio site (app/catalogo), lido da planilha */
+  catalog: "/catalogo",
   instagram: "https://www.instagram.com/erichsupplements/",
   whatsapp: "https://wa.me/message/2SSBLUJ5IKQDA1",
   /** quem fez o site (crédito no rodapé) */
@@ -14,35 +14,26 @@ export const links = {
 } as const;
 
 /**
- * Códigos das categorias do catálogo (vercatalogo). Para achar um código novo:
- * abra o catálogo, marque a categoria no filtro e copie o valor de "categoria=" da URL.
+ * Categorias do catálogo usadas nos cards da home. O valor é o nome da categoria na aba
+ * "Categorias" da planilha em "slug" (minúsculas, sem acento, espaço vira "-"):
+ * "Pré-treino" -> "pre-treino". Se a categoria for renomeada na planilha, atualize aqui
+ * (enquanto isso o card abre o catálogo inteiro, sem filtro).
  */
 export const catalogCategories = {
-  whey: "OELbej",
-  creatina: "OQLGgy",
-  creatinaGummy: "VBeXvD",
-  preTreino: "VpQNK0",
-  barrinhas: "OeNmj5",
-  pastaDeAmendoim: "ODbZe6",
-  bebidas: "wqpWk0",
-  alfajor: "OKv9MY",
+  whey: "proteinas",
+  creatina: "creatina",
+  preTreino: "pre-treino",
+  snacks: "snacks",
 } as const;
 
-/** Link do catálogo já filtrado por uma ou mais categorias. */
-export function catalogFor(...ids: string[]) {
-  const params = new URLSearchParams({ q: "" });
-  ids.forEach((id) => params.append("categoria", id));
-  params.append("pmin", "");
-  params.append("pmax", "");
-  return `${links.catalogHome}?${params}`;
+/** Link do catálogo já filtrado por uma categoria. */
+export function catalogFor(slug: string) {
+  return `${links.catalog}?categoria=${encodeURIComponent(slug)}#produtos`;
 }
 
-/**
- * Link direto de um produto no catálogo. O código é o final da URL da página do produto
- * (ex.: .../produto/dark-wolf-whey-100-cookies -> "dark-wolf-whey-100-cookies").
- */
-export function catalogProduct(slug: string) {
-  return `${links.catalogHome}produto/${slug}`;
+/** Link do catálogo já com uma busca digitada (ex.: o nome de um produto). */
+export function catalogSearch(text: string) {
+  return `${links.catalog}?${new URLSearchParams({ q: text })}#produtos`;
 }
 
 export const site = {
@@ -88,7 +79,7 @@ export const categories: Category[] = [
   {
     title: ["Creatina"],
     description: "Mais força e desempenho no treino.",
-    href: catalogFor(catalogCategories.creatina, catalogCategories.creatinaGummy),
+    href: catalogFor(catalogCategories.creatina),
     image: {
       src: "/images/categorias/creatina.webp",
       alt: "Mão servindo creatina Max Titanium com pó subindo sobre os potes",
@@ -108,12 +99,7 @@ export const categories: Category[] = [
   {
     title: ["Snacks proteicos"],
     description: "Barrinhas, pastas e bebidas com muito sabor e proteína.",
-    href: catalogFor(
-      catalogCategories.barrinhas,
-      catalogCategories.pastaDeAmendoim,
-      catalogCategories.bebidas,
-      catalogCategories.alfajor,
-    ),
+    href: catalogFor(catalogCategories.snacks),
     image: {
       src: "/images/categorias/snacks.webp",
       alt: "Caixa aberta de barrinhas de proteína Bold de vários sabores",
@@ -146,7 +132,7 @@ export const products: Product[] = [
       width: 600,
       height: 824,
     },
-    href: catalogProduct("dark-wolf-whey-100-cookies"),
+    href: catalogSearch("Dark Wolf Whey 100% Pure"),
     featured: true,
   },
   {
@@ -160,7 +146,7 @@ export const products: Product[] = [
       width: 600,
       height: 824,
     },
-    href: catalogProduct("dux-whey-isolado-chocolate-branco-900g"),
+    href: catalogSearch("Dux Whey Isolado"),
   },
   {
     tag: "Refil",
@@ -173,7 +159,7 @@ export const products: Product[] = [
       width: 600,
       height: 824,
     },
-    href: catalogProduct("dark-wolf-whey-evolut-doce-de-leite"),
+    href: catalogSearch("Dark Wolf Whey Evolut"),
   },
   {
     tag: "Concentrado",
@@ -186,7 +172,7 @@ export const products: Product[] = [
       width: 600,
       height: 824,
     },
-    href: catalogProduct("dux-whey-concentrado-chocolate-branco-900g"),
+    href: catalogSearch("Dux Whey Concentrado"),
   },
 ];
 

@@ -23,7 +23,7 @@ export function Header() {
         <Image src="/images/logo-dark.webp" alt={site.name} width={140} height={60} priority />
       </a>
       <p className={styles.city}>Porciúncula — RJ</p>
-      <a className={styles.cta} href={links.catalog} target="_blank" rel="noopener">
+      <a className={styles.cta} href={links.catalog}>
         Catálogo <span aria-hidden="true">↗</span>
       </a>
     </header>

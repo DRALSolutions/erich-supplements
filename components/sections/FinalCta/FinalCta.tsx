@@ -3,7 +3,7 @@ import styles from "./FinalCta.module.css";
 
 const contacts = [
   { label: "Chamar no WhatsApp", detail: "Resposta rápida", href: links.whatsapp, primary: true },
-  { label: "Ver catálogo", detail: "Todos os produtos", href: links.catalogHome },
+  { label: "Ver catálogo", detail: "Todos os produtos", href: links.catalog },
   { label: "Instagram", detail: site.instagramHandle, href: links.instagram },
   { label: "Como chegar", detail: `${site.address.street}, ${site.address.city}`, href: links.maps },
 ] as const;
@@ -27,8 +27,7 @@ export function FinalCta() {
             <li key={c.label}>
               <a
                 href={c.href}
-                target="_blank"
-                rel="noopener"
+                {...(c.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener" })}
                 className={"primary" in c && c.primary ? styles.primary : undefined}
               >
                 <span className={styles.label}>{c.label}</span>

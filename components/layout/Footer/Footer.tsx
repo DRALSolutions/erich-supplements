@@ -46,7 +46,7 @@ export function Footer() {
               <a href={links.instagram} target="_blank" rel="noopener">
                 {site.instagramHandle} ↗
               </a>
-              <a href={links.catalogHome} target="_blank" rel="noopener">
+              <a href={links.catalog}>
                 Catálogo online ↗
               </a>
             </nav>
