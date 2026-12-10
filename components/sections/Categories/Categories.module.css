@@ -1,50 +1,51 @@
+.section {
+  padding-bottom: 0;
+}
+
+/* bento de ponta a ponta: sem margem lateral, sem cantos e sem espaço entre os cards */
 .bento {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: minmax(220px, auto);
-  gap: 1rem;
+  grid-auto-rows: clamp(320px, 44vh, 520px);
 }
 
 .tile {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 1.75rem;
-  border-radius: var(--radius);
+  padding: clamp(1.5rem, 2.6vw, 2.5rem);
+  color: var(--cream);
   background: var(--surface);
-  border: 1px solid var(--line);
-  transition:
-    transform 0.4s var(--ease),
-    border-color 0.3s,
-    background-color 0.3s;
 }
-/* brilho verde que aparece no hover */
-.tile::before {
+
+/* foto de fundo */
+.photo {
+  z-index: -2;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+.tile:hover .photo {
+  transform: scale(1.06);
+}
+/* degradê escuro embaixo para o texto ficar legível sobre qualquer foto */
+.tile::after {
   content: "";
   position: absolute;
-  inset: auto -30% -70% auto;
-  width: 80%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(12, 182, 2, 0.35), transparent 65%);
-  opacity: 0;
-  transition:
-    opacity 0.4s,
-    transform 0.6s var(--ease);
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgba(11, 13, 11, 0.88) 0%, rgba(11, 13, 11, 0.45) 38%, rgba(11, 13, 11, 0) 65%),
+    linear-gradient(to bottom, rgba(11, 13, 11, 0.35), rgba(11, 13, 11, 0) 22%);
+  transition: background-color 0.4s;
 }
-.tile:hover {
-  transform: translateY(-6px);
-  border-color: rgba(12, 182, 2, 0.6);
-}
-.tile:hover::before {
-  opacity: 1;
-  transform: translate(-15%, -15%);
+.tile:hover::after {
+  background-color: rgba(12, 182, 2, 0.12);
 }
 
 .tile h3 {
-  position: relative;
   font-family: var(--f-display);
   font-stretch: 125%;
   font-weight: 900;
@@ -55,8 +56,7 @@
   margin-bottom: 0.6rem;
 }
 .tile p {
-  position: relative;
-  color: var(--muted);
+  color: rgba(243, 241, 231, 0.78);
   font-size: 0.95rem;
   max-width: 22rem;
 }
@@ -64,10 +64,10 @@
 .num {
   position: absolute;
   top: 1.5rem;
-  left: 1.75rem;
+  left: clamp(1.5rem, 2.6vw, 2.5rem);
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--muted);
+  color: rgba(243, 241, 231, 0.85);
 }
 .go {
   position: absolute;
@@ -79,14 +79,19 @@
   place-items: center;
   border-radius: 50%;
   border: 1px solid currentColor;
-  opacity: 0.6;
+  background: rgba(11, 13, 11, 0.25);
+  backdrop-filter: blur(6px);
   transition:
     transform 0.4s var(--ease),
-    opacity 0.3s;
+    background-color 0.3s,
+    border-color 0.3s,
+    color 0.3s;
 }
 .tile:hover .go {
   transform: rotate(45deg);
-  opacity: 1;
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--ink);
 }
 
 /* variantes */
@@ -100,15 +105,6 @@
 .wide {
   grid-column: span 2;
 }
-.green {
-  background: var(--green);
-  color: var(--ink);
-  border-color: transparent;
-}
-.green p,
-.green .num {
-  color: rgba(11, 13, 11, 0.7);
-}
 
 @media (max-width: 1100px) {
   .bento {
@@ -118,6 +114,7 @@
 @media (max-width: 560px) {
   .bento {
     grid-template-columns: 1fr;
+    grid-auto-rows: 70vw;
   }
   .big,
   .wide {
@@ -125,6 +122,7 @@
     grid-row: auto;
   }
   .big {
-    min-height: 300px;
+    grid-row: span 1;
+    min-height: 110vw;
   }
 }

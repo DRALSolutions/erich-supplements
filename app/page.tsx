@@ -1,37 +1,35 @@
 import { Header } from "@/components/layout/Header/Header";
 import { Footer } from "@/components/layout/Footer/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat/WhatsAppFloat";
-import { TubScene } from "@/components/three/TubScene";
 import { RevealObserver } from "@/components/effects/RevealObserver";
-import { Hero } from "@/components/sections/Hero/Hero";
-import { BrandsMarquee } from "@/components/sections/BrandsMarquee/BrandsMarquee";
-import { Inside } from "@/components/sections/Inside/Inside";
-import { Categories } from "@/components/sections/Categories/Categories";
+import { HeroStack } from "@/components/sections/Hero/Hero";
 import { Products } from "@/components/sections/Products/Products";
-import { Store } from "@/components/sections/Store/Store";
-import { Visit } from "@/components/sections/Visit/Visit";
+import { Categories } from "@/components/sections/Categories/Categories";
+import { About } from "@/components/sections/About/About";
+import { Info } from "@/components/sections/Info/Info";
+import { Gallery } from "@/components/sections/Gallery/Gallery";
 import { FinalCta } from "@/components/sections/FinalCta/FinalCta";
+import styles from "./page.module.css";
 
 export default function Home() {
   return (
     <>
-      {/* Pote 3D: camada fixa por cima da página que segue os pontos de parada (TubAnchor) */}
-      <TubScene />
-
       <Header />
 
       <main>
-        <Hero />
-        <BrandsMarquee />
-        <Inside />
-        <Categories />
+        <HeroStack />
         <Products />
-        <Store />
-        <Visit />
-        <FinalCta />
+        <Categories />
+        <About />
+        <Gallery />
+        <Info />
       </main>
 
-      <Footer />
+      {/* transição empilhada no final: "Bora evoluir?" fica parada e o rodapé sobe por cima */}
+      <div className={styles.endStack}>
+        <FinalCta />
+        <Footer />
+      </div>
       <WhatsAppFloat />
       <RevealObserver />
     </>

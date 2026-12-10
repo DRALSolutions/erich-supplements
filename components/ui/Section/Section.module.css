@@ -5,16 +5,20 @@
 .tight {
   padding-top: 0;
 }
-.dark {
-  background: var(--bg);
-}
-.cream {
-  --accent: var(--green-ink);
-  background: var(--cream);
+.paper {
+  background: var(--paper);
   color: var(--ink);
 }
+.stone {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.ink {
+  background: var(--bg);
+  color: var(--cream);
+}
 
-/* cabeçalho da seção (eyebrow + título) */
+/* cabeçalho da seção (título) */
 .head {
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }

@@ -1,0 +1,159 @@
+/* altura dos cards vem da faixa (--card-h, definida em About.module.css) */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: var(--card-h, 520px);
+  aspect-ratio: 4 / 5;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  /* vitrine de estúdio: claro em cima, um pouco mais escuro embaixo (chão) */
+  background:
+    radial-gradient(80% 55% at 50% 42%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #f3f3ef 0%, #e2e3dc 100%);
+  color: #111;
+  font-family: var(--f-sans);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+  transition:
+    box-shadow 0.4s var(--ease),
+    translate 0.4s var(--ease);
+}
+/* camiseta (frente e costas): card deitado */
+.wide {
+  aspect-ratio: 5 / 4;
+}
+/* contorno verde no hover */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px var(--green);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.card:hover {
+  translate: 0 -6px;
+  box-shadow: 0 40px 70px -30px rgba(12, 182, 2, 0.45);
+}
+.card:hover::after {
+  opacity: 1;
+}
+
+/* topo: número à esquerda, etiqueta à direita */
+.top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.num {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #8a8a84;
+}
+.tag {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #111;
+  color: var(--green);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* produto */
+.media {
+  position: relative;
+  flex: 1;
+  margin: 0.25rem 0 0.75rem;
+}
+/* sombra no "chão" embaixo do produto */
+.media::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 4%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.22), transparent);
+  pointer-events: none;
+}
+.wide .media::after {
+  left: 12%;
+  right: 12%;
+}
+.img {
+  object-fit: contain;
+  /* o fundo branco da foto some no fundo do card */
+  mix-blend-mode: multiply;
+  rotate: var(--angle, 0deg);
+  scale: 0.9;
+  transition:
+    transform 0.6s var(--ease),
+    rotate 0.6s var(--ease);
+}
+.card:hover .img {
+  transform: translateY(-10px) scale(1.04);
+  rotate: calc(var(--angle, 0deg) * 0.6);
+}
+
+.soon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed rgba(17, 17, 17, 0.25);
+  border-radius: calc(var(--radius) - 6px);
+  color: #6b6b66;
+  font-size: 0.85rem;
+}
+
+/* nome embaixo, dentro do card */
+.name {
+  position: relative;
+  z-index: 1;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(17, 17, 17, 0.12);
+  font-family: var(--f-cond);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.3rem, 1.8vw, 1.7rem);
+  line-height: 1;
+  /* reserva 2 linhas: a divisória fica na mesma altura em todos os cards */
+  min-height: calc(2em + 0.9rem);
+  display: flex;
+  align-items: flex-end;
+}
+
+/* celular: card mais estreito que a tela (aparece um pedaço do próximo) */
+@media (max-width: 860px) {
+  .card,
+  .wide {
+    width: min(80vw, 360px);
+    aspect-ratio: auto;
+    padding: 1rem;
+  }
+  .name {
+    font-size: 1.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .img {
+    transition: none;
+  }
+  .card:hover {
+    translate: none;
+  }
+  .card:hover .img {
+    transform: none;
+    rotate: var(--angle, 0deg);
+  }
+}

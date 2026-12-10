@@ -1,0 +1,64 @@
+.pin {
+  position: relative;
+}
+/* parte presa na tela enquanto a trilha anda */
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.25rem, 3vh, 2rem);
+  padding-top: var(--header-h);
+  overflow: hidden;
+}
+.track {
+  /* respiro nas pontas da trilha (útil quando a faixa vai até a borda da tela) */
+  padding-inline: var(--rail-pad, 0);
+  display: flex;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  width: max-content;
+  will-change: transform;
+  transform-origin: 50% 100%;
+}
+.track > * {
+  flex: 0 0 auto;
+  /* card fora do centro fica um pouco menor e apagado */
+  scale: calc(0.93 + 0.07 * var(--focus, 1));
+  opacity: calc(0.55 + 0.45 * var(--focus, 1));
+  transition:
+    scale 0.25s ease-out,
+    opacity 0.25s ease-out;
+}
+
+/* tela muito baixa (celular deitado): sem prender; faixa que arrasta para o lado */
+@media (max-height: 499px) {
+  .sticky {
+    position: static;
+    height: auto;
+    padding-top: 0;
+    overflow: visible;
+  }
+  .track {
+    width: auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  .track > * {
+    scroll-snap-align: start;
+    scale: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track > * {
+    scale: none;
+    opacity: 1;
+  }
+}

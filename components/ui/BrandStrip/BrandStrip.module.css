@@ -1,0 +1,52 @@
+/* faixa fina preta com o texto da marca correndo */
+.strip {
+  overflow: hidden;
+  border-block: 1px solid rgba(12, 182, 2, 0.35);
+  background: #0b0d0b;
+  color: #f4f4f1;
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: run 28s linear infinite;
+}
+.strip:hover .track {
+  animation-play-state: paused;
+}
+.row {
+  display: flex;
+  flex-shrink: 0;
+}
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.7rem 0 0.7rem 1.25rem;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-stretch: 112%;
+  font-weight: 900;
+  font-size: clamp(0.85rem, 1.2vw, 1rem);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* alterna branco e verde */
+.item:nth-child(even) {
+  color: var(--green);
+}
+.star {
+  color: var(--green);
+  font-style: normal;
+  font-size: 0.8em;
+}
+@keyframes run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

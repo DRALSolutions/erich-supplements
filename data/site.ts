@@ -4,12 +4,37 @@
  */
 
 export const links = {
-  catalog: "https://erichsupplements.vercatalogo.online/?q=&categoria=OELbej&pmin=&pmax=",
-  catalogHome: "https://erichsupplements.vercatalogo.online/",
+  /** catálogo do próprio site (app/catalogo), lido da planilha */
+  catalog: "/catalogo",
   instagram: "https://www.instagram.com/erichsupplements/",
   whatsapp: "https://wa.me/message/2SSBLUJ5IKQDA1",
+  /** quem fez o site (crédito no rodapé) */
+  dral: "https://www.instagram.com/dralsolutions/",
   maps: "https://www.google.com/maps/search/?api=1&query=Rua+Schwartz+Vieira+292+Porci%C3%BAncula+RJ",
 } as const;
+
+/**
+ * Categorias do catálogo usadas nos cards da home. O valor é o nome da categoria na aba
+ * "Categorias" da planilha em "slug" (minúsculas, sem acento, espaço vira "-"):
+ * "Pré-treino" -> "pre-treino". Se a categoria for renomeada na planilha, atualize aqui
+ * (enquanto isso o card abre o catálogo inteiro, sem filtro).
+ */
+export const catalogCategories = {
+  whey: "proteinas",
+  creatina: "creatina",
+  preTreino: "pre-treino",
+  snacks: "snacks",
+} as const;
+
+/** Link do catálogo já filtrado por uma categoria. */
+export function catalogFor(slug: string) {
+  return `${links.catalog}?categoria=${encodeURIComponent(slug)}#produtos`;
+}
+
+/** Link do catálogo já com uma busca digitada (ex.: o nome de um produto). */
+export function catalogSearch(text: string) {
+  return `${links.catalog}?${new URLSearchParams({ q: text })}#produtos`;
+}
 
 export const site = {
   name: "Erich Supplements",
@@ -17,71 +42,69 @@ export const site = {
   description:
     "Erich Supplements: suplementos, performance e saúde. Loja física em Porciúncula/RJ e entregas na região. Whey, creatina, pré-treino e mais.",
   instagramHandle: "@erichsupplements",
+  /**
+   * Número do WhatsApp da loja, com DDI e DDD (ex.: "5522999999999").
+   * Usado pela sacola do catálogo para abrir a conversa já com o pedido escrito.
+   * Vazio: o WhatsApp abre com a mensagem e pede para escolher o contato.
+   */
+  whatsappNumber: "",
   logo: "/images/logo.webp",
   address: {
     street: "Rua Schwartz Vieira, 292",
-    unit: "Loja 5",
     city: "Porciúncula/RJ",
   },
-} as const;
-
-export const navItems = [
-  { href: "#pote", label: "O pote" },
-  { href: "#categorias", label: "Categorias" },
-  { href: "#destaques", label: "Produtos" },
-  { href: "#loja", label: "A loja" },
-  { href: "#visite", label: "Horários" },
-] as const;
-
-export const heroStats = [
-  { value: "100%", label: "originais" },
-  { value: "5+", label: "marcas top" },
-  { value: "Entrega", label: "na região" },
-] as const;
-
-export const brands = ["Integralmédica", "Max Titanium", "Dark Wolf", "Dux Nutrition", "Atlhetica"] as const;
-
-export const insideNutrition = {
-  chips: [
-    { value: "26g", label: "proteína" },
-    { value: "5,8g", label: "BCAAs" },
-    { value: "120", label: "kcal" },
-    { value: "0g", label: "glúten" },
-  ],
-  /** Rótulos presos ao pote 3D (u = volta do rótulo, v = altura; 0–1). */
-  callouts: [
-    { side: "left", u: 0.612, v: 0.25, text: "120 kcal por dose" },
-    { side: "left", u: 0.612, v: 0.383, text: "26g de proteína" },
-    { side: "right", u: 0.788, v: 0.315, text: "Só 2,4g de açúcares" },
-    { side: "right", u: 0.752, v: 0.888, text: "Não contém glúten" },
-  ],
 } as const;
 
 export type Category = {
   title: string[];
   description: string;
   href: string;
-  variant?: "big" | "wide" | "green";
+  /** Foto que preenche o card inteiro. `position` = parte da foto que fica visível no recorte. */
+  image: { src: string; alt: string; position?: string };
+  variant?: "big" | "wide";
 };
 
 export const categories: Category[] = [
   {
     title: ["Whey", "Protein"],
     description: "Proteína pura para recuperação e ganho de massa magra.",
-    href: links.catalog,
+    href: catalogFor(catalogCategories.whey),
+    image: {
+      src: "/images/categorias/whey-morango.webp",
+      alt: "Pote de Whey 100% Pure sabor morango com morangos e respingos de leite",
+      position: "center 45%",
+    },
     variant: "big",
   },
-  { title: ["Creatina"], description: "Mais força e desempenho no treino.", href: links.catalogHome },
+  {
+    title: ["Creatina"],
+    description: "Mais força e desempenho no treino.",
+    href: catalogFor(catalogCategories.creatina),
+    image: {
+      src: "/images/categorias/creatina.webp",
+      alt: "Mão servindo creatina Max Titanium com pó subindo sobre os potes",
+      position: "center 62%",
+    },
+  },
   {
     title: ["Pré-treino"],
     description: "Foco e energia do início ao fim.",
-    href: links.catalogHome,
-    variant: "green",
+    href: catalogFor(catalogCategories.preTreino),
+    image: {
+      src: "/images/categorias/pre-treino.webp",
+      alt: "Mãos segurando um pote de gomas de energia contra o céu azul",
+      position: "center 40%",
+    },
   },
   {
     title: ["Snacks proteicos"],
     description: "Barrinhas, pastas e bebidas com muito sabor e proteína.",
-    href: links.catalogHome,
+    href: catalogFor(catalogCategories.snacks),
+    image: {
+      src: "/images/categorias/snacks.webp",
+      alt: "Caixa aberta de barrinhas de proteína Bold de vários sabores",
+      position: "center 42%",
+    },
     variant: "wide",
   },
 ];
@@ -93,11 +116,25 @@ export type Product = {
   info: string;
   image: { src: string; alt: string; width: number; height: number };
   href: string;
-  /** Card onde o pote 3D "pousa" (apenas um). */
-  is3d?: boolean;
+  /** Produto em destaque (card grande). */
+  featured?: boolean;
 };
 
 export const products: Product[] = [
+  {
+    tag: "Mais vendido",
+    brand: "Dark Wolf Nutrition",
+    name: "Whey 100% Pure",
+    info: "26g de proteína · 5,8g de BCAAs · 900g",
+    image: {
+      src: "/images/produtos/darkwolf-whey-pure.webp",
+      alt: "Pote de Whey 100% Pure Dark Wolf 900g sabor cookies",
+      width: 600,
+      height: 824,
+    },
+    href: catalogSearch("Dark Wolf Whey 100% Pure"),
+    featured: true,
+  },
   {
     tag: "Isolado",
     brand: "Dux Human Health",
@@ -109,21 +146,7 @@ export const products: Product[] = [
       width: 600,
       height: 824,
     },
-    href: links.catalog,
-  },
-  {
-    tag: "Whey · 3D",
-    brand: "Dark Wolf Nutrition",
-    name: "Whey 100% Pure",
-    info: "26g de proteína · 5,8g de BCAAs · 900g",
-    image: {
-      src: "/images/produtos/darkwolf-whey-pure.webp",
-      alt: "Pote de Whey 100% Pure Dark Wolf 900g sabor cookies",
-      width: 600,
-      height: 824,
-    },
-    href: links.catalog,
-    is3d: true,
+    href: catalogSearch("Dux Whey Isolado"),
   },
   {
     tag: "Refil",
@@ -136,7 +159,7 @@ export const products: Product[] = [
       width: 600,
       height: 824,
     },
-    href: links.catalog,
+    href: catalogSearch("Dark Wolf Whey Evolut"),
   },
   {
     tag: "Concentrado",
@@ -149,15 +172,29 @@ export const products: Product[] = [
       width: 600,
       height: 824,
     },
-    href: links.catalog,
+    href: catalogSearch("Dux Whey Concentrado"),
   },
 ];
 
-export const storeHighlights = [
-  "Produtos originais e com procedência",
-  "Atendimento personalizado",
-  "As principais marcas em um só lugar",
-] as const;
+/**
+ * Fotos dos cards de categoria no topo do catálogo (/catalogo).
+ * A chave é o nome da categoria na planilha em "slug" (minúsculas, sem acento, espaço vira "-"):
+ * "Whey Protein" -> "whey-protein". Categoria sem foto aqui aparece com fundo escuro.
+ */
+export const catalogCategoryPhotos: Record<string, { src: string; position?: string }> = {
+  "whey-protein": { src: "/images/categorias/whey-morango.webp", position: "center 45%" },
+  creatina: { src: "/images/categorias/creatina.webp", position: "center 62%" },
+  "pre-treino": { src: "/images/categorias/pre-treino.webp", position: "center 40%" },
+  "snacks-proteicos": { src: "/images/categorias/snacks.webp", position: "center 42%" },
+  "linha-erich": { src: "/images/personalizados/modelo-apontando.webp", position: "center 18%" },
+  // outros nomes comuns para as mesmas categorias
+  whey: { src: "/images/categorias/whey-morango.webp", position: "center 45%" },
+  proteinas: { src: "/images/categorias/whey-morango.webp", position: "center 45%" },
+  creatinas: { src: "/images/categorias/creatina.webp", position: "center 62%" },
+  "pre-treinos": { src: "/images/categorias/pre-treino.webp", position: "center 40%" },
+  snacks: { src: "/images/categorias/snacks.webp", position: "center 42%" },
+  "barras-e-snacks": { src: "/images/categorias/snacks.webp", position: "center 42%" },
+};
 
 /** days: 0 = domingo … 6 = sábado */
 export const openingHours = [
@@ -166,3 +203,79 @@ export const openingHours = [
   { days: [6], label: "Sábado", hours: "9h – 13h" },
   { days: [0], label: "Domingo", hours: "Fechado", closed: true },
 ] as const;
+
+/**
+ * Fotos da loja. Para colocar uma foto: salve o arquivo em public/images/loja/
+ * e preencha `src` (ex.: "/images/loja/fachada.webp"). Sem `src` aparece um marcador no lugar.
+ */
+export type StorePhoto = { label: string; alt: string; src?: string };
+
+/** Foto grande logo abaixo do hero (de ponta a ponta). Ideal: horizontal, boa resolução. */
+export const heroPhoto: StorePhoto = {
+  label: "Foto principal da loja (horizontal)",
+  alt: "Fachada da loja Erich Supplements em Porciúncula/RJ, com a vitrine aberta mostrando as prateleiras de suplementos",
+  src: "/images/loja-fachada.webp",
+};
+
+/** Galeria "Por dentro da loja": 1 foto larga + 2 grandes lado a lado (todas de ponta a ponta). */
+export const galleryPhotos: StorePhoto[] = [
+  {
+    label: "Ambiente geral (horizontal)",
+    alt: "Interior da loja Erich Supplements com prateleiras de whey, creatina e suplementos dos dois lados e o balcão ao fundo",
+    src: "/images/loja-interior.webp",
+  },
+  {
+    label: "Prateleiras de suplementos",
+    alt: "Prateleiras da loja com pacotes e potes de whey Max Titanium, e uma mão apontando para um dos potes",
+    src: "/images/loja-prateleiras.webp",
+  },
+  {
+    label: "Atendimento no balcão",
+    alt: "Balcão de atendimento da loja com barrinhas de proteína, e o letreiro Erich Supplements na parede ao fundo",
+    src: "/images/loja-balcao.webp",
+  },
+];
+
+/**
+ * Produtos personalizados da marca (seção "A loja", abaixo do texto).
+ * Para colocar uma foto: salve em public/images/personalizados/ e preencha `src`.
+ * Sem `src` aparece um marcador no lugar.
+ */
+export type BrandProduct = StorePhoto & {
+  name: string;
+  /** inclinação da foto, em graus */
+  angle?: number;
+  /** card mais largo (foto deitada, ex.: camiseta frente e costas) */
+  wide?: boolean;
+};
+
+export const brandProducts: BrandProduct[] = [
+  {
+    name: "Camiseta Erich",
+    label: "Camiseta Erich",
+    alt: "Camiseta preta Erich Supplements: frente com o E verde e costas com ERICH SUPPLEMENTS na vertical",
+    src: "/images/personalizados/camiseta-erich-branco.webp",
+    wide: true,
+  },
+  {
+    name: "Coqueteleira Erich",
+    label: "Coqueteleira Erich",
+    alt: "Coqueteleira preta Erich Supplements com tampa verde e logo na lateral",
+    src: "/images/personalizados/coqueteleira-erich.webp",
+    angle: -24,
+  },
+  {
+    name: "Chaveiro porta-cápsulas Erich",
+    label: "Chaveiro porta-cápsulas Erich",
+    alt: "Chaveiro porta-cápsulas Erich Supplements: mini pote preto com tampa de rosca, argola e cápsulas dentro",
+    src: "/images/personalizados/chaveiro-erich.webp",
+    angle: 10,
+  },
+  {
+    name: "Boné Erich",
+    label: "Boné Erich",
+    alt: "Boné preto Erich Supplements com logo bordado em branco e verde e friso verde na aba",
+    src: "/images/personalizados/bone-erich.webp",
+    angle: -6,
+  },
+];

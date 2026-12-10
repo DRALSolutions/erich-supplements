@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Inter } from "next/font/google";
+import { Anton, Archivo, DM_Sans, Inter } from "next/font/google";
 import { site } from "@/data/site";
+import { SmoothScroll } from "@/components/effects/SmoothScroll";
 import "./globals.css";
 
 // Archivo expandida (eixo de largura "wdth") para os títulos
@@ -9,6 +10,18 @@ const archivo = Archivo({
   subsets: ["latin"],
   style: ["normal", "italic"],
   axes: ["wdth"],
+});
+
+// Anton (condensada) para os títulos gigantes + DM Sans para os textos das seções novas
+const anton = Anton({
+  variable: "--font-anton",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
 });
 
 const inter = Inter({
@@ -23,13 +36,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0d0b",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${archivo.variable} ${inter.variable}`}>
-      <body>{children}</body>
+    <html lang="pt-BR" className={`${archivo.variable} ${inter.variable} ${anton.variable} ${dmSans.variable}`}>
+      <body>
+        <SmoothScroll>{children}</SmoothScroll>
+      </body>
     </html>
   );
 }
