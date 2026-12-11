@@ -133,6 +133,32 @@
 }
 
 /* barra final */
+/* identificação da empresa + links legais */
+.legal {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 1.1rem var(--pad);
+  border-top: 1px solid var(--line-ink);
+  font-size: 0.82rem;
+  color: var(--muted-ink);
+}
+.legal nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+}
+.legal a {
+  color: var(--ink);
+  font-weight: 600;
+  transition: color 0.2s;
+}
+.legal a:hover {
+  color: var(--green-ink);
+}
 .bar {
   position: relative;
   display: flex;
@@ -149,6 +175,19 @@
   font-weight: 600;
 }
 .bar a:hover {
+  color: var(--green);
+}
+.toTop {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.toTop:hover {
   color: var(--green);
 }
 /* crédito de quem fez o site */

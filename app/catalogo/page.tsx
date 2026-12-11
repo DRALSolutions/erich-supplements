@@ -9,6 +9,7 @@ import { CatalogHero } from "@/components/catalog/CatalogHero/CatalogHero";
 import { CatalogBrowserFromUrl, CatalogBrowserStatic } from "@/components/catalog/CatalogBrowser/CatalogBrowser";
 import { CatalogHelp } from "@/components/catalog/CatalogHelp/CatalogHelp";
 import { CartDrawer, CartNotice } from "@/components/catalog/CartDrawer/CartDrawer";
+import { StackPin } from "@/components/effects/StackPin";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -33,9 +34,16 @@ export default async function CatalogPage() {
           <Suspense fallback={<CatalogBrowserStatic catalog={catalog} />}>
             <CatalogBrowserFromUrl catalog={catalog} />
           </Suspense>
-          <CatalogHelp />
         </main>
-        <Footer />
+        {/* fechamento: o "Não achou?" fica preso e o rodapé sobe por cima dele (computador) */}
+        <div>
+          <StackPin>
+            <CatalogHelp />
+          </StackPin>
+          <div className={styles.over}>
+            <Footer />
+          </div>
+        </div>
         <CartDrawer />
         <CartNotice />
       </div>

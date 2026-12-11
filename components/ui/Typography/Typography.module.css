@@ -19,23 +19,3 @@
   font-size: 0.72em;
   line-height: 1;
 }
-
-.lead {
-  font-size: 1.12rem;
-  color: var(--muted-ink);
-  max-width: 34rem;
-}
-
-.link {
-  font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink);
-  border-bottom: 2px solid var(--green);
-  padding-bottom: 4px;
-  transition: color 0.2s;
-}
-.link:hover {
-  color: var(--green-ink);
-}

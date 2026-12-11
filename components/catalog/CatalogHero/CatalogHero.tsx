@@ -48,7 +48,8 @@ export function CatalogHero({ catalog }: { catalog: Catalog }) {
       <nav
         className={styles.cats}
         aria-label="Categorias em destaque"
-        data-lenis-prevent
+        // só o gesto lateral fica com a faixa; a rodinha (vertical) continua rolando a página
+        data-lenis-prevent-horizontal
       >
         {catalog.categories.map((c, i) => {
           const photo = catalogCategoryPhotos[c.slug];

@@ -9,7 +9,6 @@ export function CategoryTile({ category, index }: { category: Category; index: n
 
   return (
     <a href={href} className={cx(styles.tile, variant && styles[variant])} data-reveal>
-      {/* foto ocupando o card inteiro */}
       <Image
         className={styles.photo}
         src={image.src}

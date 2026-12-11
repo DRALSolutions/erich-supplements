@@ -9,7 +9,6 @@ export function Info() {
 
   return (
     <>
-      {/* faixa fina da marca no topo da seção */}
       <BrandStrip />
       <section className={styles.info} id="visite">
       <div className={styles.left}>

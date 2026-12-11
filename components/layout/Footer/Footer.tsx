@@ -1,5 +1,7 @@
 import Image from "next/image";
-import { links, openingHours, site } from "@/data/site";
+import Link from "next/link";
+import { companyLine, links, openingHours, privacyChannel, site } from "@/data/site";
+import { BackToTop } from "./BackToTop";
 import { CurrentYear } from "./CurrentYear";
 import styles from "./Footer.module.css";
 
@@ -70,6 +72,18 @@ export function Footer() {
         </figure>
       </div>
 
+      <div className={styles.legal}>
+        <p>{companyLine()}</p>
+        <nav aria-label="Informações legais">
+          <Link href={links.privacy}>Política de Privacidade</Link>
+          <Link href={links.terms}>Termos de Uso</Link>
+          <Link href={links.returns}>Trocas e Devoluções</Link>
+          <a href={privacyChannel.href} target="_blank" rel="noopener">
+            Canal de privacidade (LGPD) ↗
+          </a>
+        </nav>
+      </div>
+
       <div className={styles.bar}>
         <p>
           © <CurrentYear /> {site.name}. Todos os direitos reservados.
@@ -80,7 +94,7 @@ export function Footer() {
             DRAL Solutions ↗
           </a>
         </p>
-        <a href="#topo">Voltar ao topo ↑</a>
+        <BackToTop className={styles.toTop} />
       </div>
     </footer>
   );

@@ -4,15 +4,13 @@ import {
   createContext,
   use,
   useCallback,
-  useEffect,
   useMemo,
   useRef,
   useState,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { useLenis } from "lenis/react";
-import { finalPrice, maxQty, type CartLine } from "@/lib/catalog/format";
+import { cartTotal, maxQty, type CartLine } from "@/lib/catalog/format";
 import type { Product } from "@/lib/catalog/types";
 
 /** Sacola do catálogo: fica salva no navegador e vira mensagem de WhatsApp. */
@@ -45,7 +43,7 @@ export function useCart() {
 
 const lineKey = (id: string, option: string | null) => `${id}::${option ?? ""}`;
 
-/* ---- sacola salva no navegador (localStorage), sincronizada entre abas ---- */
+// sacola salva no navegador (localStorage), sincronizada entre abas
 const listeners = new Set<() => void>();
 function subscribe(cb: () => void) {
   listeners.add(cb);
@@ -184,7 +182,7 @@ export function CartProvider({
   const value: CartContextValue = {
     lines,
     count: lines.reduce((n, l) => n + l.qty, 0),
-    total: lines.reduce((sum, l) => sum + finalPrice(l.product) * l.qty, 0),
+    total: cartTotal(lines),
     add,
     setQty,
     remove: (key) => setQty(key, 0),
@@ -199,20 +197,4 @@ export function CartProvider({
   };
 
   return <CartContext value={value}>{children}</CartContext>;
-}
-
-/** Trava a rolagem da página (e o Lenis) enquanto um painel está aberto. */
-export function useScrollLock(locked: boolean) {
-  const lenis = useLenis();
-  useEffect(() => {
-    if (!locked) return;
-    lenis?.stop();
-    const html = document.documentElement;
-    const prev = html.style.overflow;
-    html.style.overflow = "hidden";
-    return () => {
-      html.style.overflow = prev;
-      lenis?.start();
-    };
-  }, [locked, lenis]);
 }

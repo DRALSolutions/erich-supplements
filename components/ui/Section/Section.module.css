@@ -1,31 +1,10 @@
 .section {
   position: relative;
   padding: clamp(5rem, 11vw, 9rem) 0;
-}
-.tight {
-  padding-top: 0;
-}
-.paper {
   background: var(--paper);
   color: var(--ink);
 }
-.stone {
-  background: var(--paper-2);
-  color: var(--ink);
-}
-.ink {
-  background: var(--bg);
-  color: var(--cream);
-}
 
-/* cabeçalho da seção (título) */
 .head {
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
-}
-.row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 2rem;
-  flex-wrap: wrap;
 }

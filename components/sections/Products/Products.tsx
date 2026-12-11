@@ -52,7 +52,6 @@ export function Products() {
           ))}
         </ol>
 
-        {/* painel da foto (desktop) */}
         <aside className={styles.preview} aria-hidden="true">
           <span className={styles.previewTag}>{current.tag}</span>
           {products.map((p, i) => (

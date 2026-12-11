@@ -14,13 +14,3 @@ export function Title({ className, ...props }: ComponentProps<"h2">) {
 export function Thin({ className, ...props }: ComponentProps<"span">) {
   return <span {...props} className={cx(styles.thin, className)} />;
 }
-
-/** Parágrafo de apoio, maior e mais suave. */
-export function Lead({ className, ...props }: ComponentProps<"p">) {
-  return <p {...props} className={cx(styles.lead, className)} />;
-}
-
-/** Link de texto sublinhado na cor de destaque. */
-export function TextLink({ className, ...props }: ComponentProps<"a">) {
-  return <a target="_blank" rel="noopener" {...props} className={cx(styles.link, className)} />;
-}

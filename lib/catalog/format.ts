@@ -32,6 +32,9 @@ export type CartLine = {
   qty: number;
 };
 
+export const cartTotal = (lines: CartLine[]) =>
+  lines.reduce((sum, l) => sum + finalPrice(l.product) * l.qty, 0);
+
 export type Delivery = "retirada" | "entrega";
 
 /** Texto do pedido que vai pronto para o WhatsApp da loja. */
@@ -46,17 +49,12 @@ export function orderMessage(
   lines: CartLine[],
   opts: { name?: string; delivery: Delivery },
 ) {
-  const total = lines.reduce(
-    (sum, l) => sum + finalPrice(l.product) * l.qty,
-    0,
-  );
-  const items = lines.map(lineText);
   return [
     `Olá! ${opts.name ? `Sou ${opts.name} e vi` : "Vi"} o catálogo no site e quero fazer um pedido:`,
     "",
-    ...items,
+    ...lines.map(lineText),
     "",
-    `Total: ${formatPrice(total)}`,
+    `Total: ${formatPrice(cartTotal(lines))}`,
     opts.delivery === "entrega"
       ? "Quero receber por entrega."
       : "Vou retirar na loja.",
