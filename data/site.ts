@@ -206,25 +206,6 @@ export const products: Product[] = [
   },
 ];
 
-/**
- * Fotos dos cards de categoria no topo do catálogo (/catalogo).
- * A chave é o nome da categoria na planilha em "slug" (minúsculas, sem acento, espaço vira "-"):
- * "Whey Protein" -> "whey-protein". Categoria sem foto aqui aparece com fundo escuro.
- */
-export const catalogCategoryPhotos: Record<string, { src: string; position?: string }> = {
-  "whey-protein": { src: "/images/categorias/whey-morango.webp", position: "center 45%" },
-  creatina: { src: "/images/categorias/creatina.webp", position: "center 62%" },
-  "pre-treino": { src: "/images/categorias/pre-treino.webp", position: "center 40%" },
-  "snacks-proteicos": { src: "/images/categorias/snacks.webp", position: "center 42%" },
-  "linha-erich": { src: "/images/personalizados/modelo-apontando.webp", position: "center 18%" },
-  // outros nomes comuns para as mesmas categorias
-  whey: { src: "/images/categorias/whey-morango.webp", position: "center 45%" },
-  proteinas: { src: "/images/categorias/whey-morango.webp", position: "center 45%" },
-  creatinas: { src: "/images/categorias/creatina.webp", position: "center 62%" },
-  "pre-treinos": { src: "/images/categorias/pre-treino.webp", position: "center 40%" },
-  snacks: { src: "/images/categorias/snacks.webp", position: "center 42%" },
-  "barras-e-snacks": { src: "/images/categorias/snacks.webp", position: "center 42%" },
-};
 
 /** days: 0 = domingo … 6 = sábado */
 export const openingHours = [
