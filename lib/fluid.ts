@@ -426,7 +426,10 @@ export function startFluid(canvas: HTMLCanvasElement, area: HTMLElement): () => 
     const k = colorT;
     return [0, 1, 2].map((i) => (a[i] + (b[i] - a[i]) * k) * CONFIG.intensity) as [number, number, number];
   };
-  const queue: { x: number; y: number; dx: number; dy: number; size?: number }[] = [];
+  // amount: fração da tinta do ponto (pontos preenchidos no trajeto levam menos)
+  const queue: { x: number; y: number; dx: number; dy: number; size?: number; amount?: number }[] = [];
+  // distância máxima entre dois pontos de tinta (menor que a espessura do traço)
+  const STEP = 0.008;
   let last: { x: number; y: number } | null = null;
 
   // ---------- letras empurradas pela água ----------
@@ -479,6 +482,10 @@ export function startFluid(canvas: HTMLCanvasElement, area: HTMLElement): () => 
   };
 
   const onMove = (e: PointerEvent) => {
+    // o cursor andou de verdade na tela? Ao carregar a página, o layout muda embaixo do
+    // cursor parado e o navegador dispara "pointermove" na mesma posição; como o canvas
+    // mudou de lugar, isso virava um traço de tinta sem ninguém mexer o mouse.
+    const moved = pointer.x > -1e3 && (e.clientX !== pointer.x || e.clientY !== pointer.y);
     if (pointer.x > -1e3) {
       pointer.dx += e.clientX - pointer.x;
       pointer.dy += e.clientY - pointer.y;
@@ -492,12 +499,28 @@ export function startFluid(canvas: HTMLCanvasElement, area: HTMLElement): () => 
       last = null;
       return;
     }
-    if (last) {
+    if (last && moved) {
+      const aspect = r.width / r.height;
       const lim = (v: number) => Math.max(-0.04, Math.min(0.04, v));
-      const dx = lim((x - last.x) * (r.width / r.height));
+      const dx = lim((x - last.x) * aspect);
       const dy = lim(y - last.y);
       if (Math.abs(dx) + Math.abs(dy) > 0.0005) {
-        queue.push({ x, y, dx, dy });
+        // mouse rápido dá saltos maiores que a espessura do traço: sem preencher o caminho,
+        // a tinta sai em bolinhas separadas. Espalha pontos ao longo do trajeto, com menos
+        // tinta e força em cada um, para o traço ficar contínuo sem engrossar.
+        const dist = Math.hypot((x - last.x) * aspect, y - last.y);
+        const n = Math.min(32, Math.max(1, Math.ceil(dist / STEP)));
+        const k = 1 / Math.sqrt(n);
+        for (let i = 1; i <= n; i++) {
+          const t = i / n;
+          queue.push({
+            x: last.x + (x - last.x) * t,
+            y: last.y + (y - last.y) * t,
+            dx: dx * k,
+            dy: dy * k,
+            amount: n > 1 ? Math.max(0.35, k * 1.6) : 1,
+          });
+        }
         // respingos pequenos voando para os lados
         const speed = Math.hypot(dx, dy);
         if (Math.random() < Math.min(0.5, speed * 12)) {
@@ -550,9 +573,11 @@ export function startFluid(canvas: HTMLCanvasElement, area: HTMLElement): () => 
     }
     while (queue.length) {
       const s = queue.shift()!;
-      splat(s.x, s.y, s.dx * CONFIG.force, s.dy * CONFIG.force, currentColor(), s.size);
+      const a = s.amount ?? 1;
+      const c = currentColor();
+      splat(s.x, s.y, s.dx * CONFIG.force, s.dy * CONFIG.force, [c[0] * a, c[1] * a, c[2] * a], s.size);
       // a cor também anda com o traço (pinceladas longas ficam multicoloridas)
-      colorT += 0.03;
+      colorT += 0.03 * a;
       if (colorT >= 1) {
         colorT -= 1;
         colorIndex++;
@@ -585,16 +610,8 @@ export function startFluid(canvas: HTMLCanvasElement, area: HTMLElement): () => 
   buildTextMask();
   document.fonts?.ready.then(buildTextMask);
 
-  // pincelada de entrada (atravessando o título), depois da animação de entrada do texto
-  const maskTimer = window.setTimeout(() => {
-    const N = 60;
-    for (let i = 0; i <= N; i++) {
-      const t = i / N;
-      queue.push({ x: 0.18 + 0.6 * t, y: 0.6 - 0.05 * t + 0.04 * Math.sin(t * 6), dx: 0.004, dy: -0.001 });
-    }
-    buildTextMask();
-    wake();
-  }, 1300);
+  // refaz a máscara do texto depois da animação de entrada (a tinta só aparece quando o mouse mexe)
+  const maskTimer = window.setTimeout(buildTextMask, 1300);
 
   return () => {
     cancelAnimationFrame(raf);

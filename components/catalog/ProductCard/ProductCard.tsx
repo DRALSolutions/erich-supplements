@@ -18,14 +18,24 @@ export function ProductCard({
   product,
   onOpen,
   priority,
+  index,
 }: {
   product: Product;
+  /** posição na vitrine ("01", "02"…), como as listas da home */
+  index?: number;
   onOpen: (product: Product) => void;
   priority?: boolean;
 }) {
   const { add } = useCart();
   const off = discount(product);
   const choose = needsChoice(product);
+  // etiquetas embaixo do card: categoria, tamanho, quantos sabores e o primeiro objetivo
+  const tags = [
+    product.category,
+    product.size,
+    product.options.length > 1 && `${product.options.length} ${plural(product.optionLabel)}`,
+    product.goals[0],
+  ].filter(Boolean) as string[];
 
   return (
     <article className={cx(styles.card, !product.inStock && styles.soldOut)}>
@@ -37,6 +47,7 @@ export function ProductCard({
         <span className={styles.media}>
           <ProductImage
             product={product}
+            className={styles.photo}
             sizes="(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 22vw"
             priority={priority}
           />
@@ -57,20 +68,17 @@ export function ProductCard({
               <span className={styles.off}>-{off}%</span>
             )}
           </span>
+          {/* recorte no canto onde o botão redondo se encaixa */}
+          <span className={styles.socket} aria-hidden="true" />
         </span>
         <span className={styles.body}>
-          <span className={styles.brand}>{product.brand}</span>
-          <span className={styles.name}>{product.name}</span>
-          <span className={styles.meta}>
-            {[
-              product.size,
-              product.options.length > 1 &&
-                `${product.options.length} ${plural(product.optionLabel)}`,
-            ]
-              .filter(Boolean)
-              .join(" · ")}
+          <span className={styles.kicker}>
+            {index !== undefined && <span className={styles.idx}>{String(index).padStart(2, "0")}</span>}
+            <span className={styles.brand}>{product.brand}</span>
           </span>
-          <span className={styles.price}>
+          <span className={styles.name}>{product.name}</span>
+          {product.description && <span className={styles.desc}>{product.description}</span>}
+          <span className={cx(styles.price, styles.foot)}>
             {product.promoPrice && <s>{formatPrice(product.price)}</s>}
             <strong>{formatPrice(finalPrice(product))}</strong>
           </span>
@@ -79,10 +87,17 @@ export function ProductCard({
               Oferta até {shortDate(product.promoEnds)}
             </span>
           )}
+          {tags.length > 0 && (
+            <span className={styles.tags}>
+              {tags.map((t) => (
+                <span key={t}>{t}</span>
+              ))}
+            </span>
+          )}
         </span>
       </button>
 
-      {product.inStock && (
+      {product.inStock ? (
         <button
           type="button"
           className={styles.add}
@@ -97,6 +112,17 @@ export function ProductCard({
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 5v14M5 12h14" />
+          </svg>
+        </button>
+      ) : (
+        <button
+          type="button"
+          className={cx(styles.add, styles.view)}
+          aria-label={`Ver ${product.name}`}
+          onClick={() => onOpen(product)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 16 16 8M9 8h7v7" />
           </svg>
         </button>
       )}

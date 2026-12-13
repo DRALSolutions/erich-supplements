@@ -1,0 +1,346 @@
+.wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- campo ---------- */
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 2.6rem;
+  padding: 0 0.35rem 0 0.9rem;
+  border: 1.5px solid rgba(17, 17, 17, 0.14);
+  border-radius: 999px;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+.search:focus-within {
+  border-color: #111;
+}
+.search > svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  fill: none;
+  stroke: #6b6b66;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+/* campo + texto fantasma no mesmo lugar */
+.field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+.field input,
+.ghost {
+  position: absolute;
+  inset: 0;
+  padding: 0 0.6rem;
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 2.5rem;
+}
+.field input {
+  width: 100%;
+  border: 0;
+  background: none;
+  outline: none;
+}
+.field input::-webkit-search-cancel-button {
+  display: none;
+}
+.ghost {
+  overflow: hidden;
+  white-space: pre;
+  color: #a3a39c;
+  pointer-events: none;
+}
+/* o que já foi digitado fica invisível (só ocupa o espaço) */
+.ghost span {
+  color: transparent;
+}
+.tab {
+  flex: none;
+  margin-right: 0.3rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid rgba(17, 17, 17, 0.15);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #8a8a84;
+}
+.clear {
+  flex: none;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--grey);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---------- aba de sugestões ---------- */
+.panel {
+  position: absolute;
+  align-items: start;
+  z-index: 40;
+  top: calc(100% + 0.5rem);
+  /* celular/tablet: a busca começa na esquerda da barra */
+  left: 0;
+  width: min(40rem, calc(100vw - 2 * var(--pad)));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  border: 1px solid rgba(17, 17, 17, 0.1);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  animation: drop 0.18s var(--ease);
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+.list {
+  padding: 0.4rem;
+  max-height: 24rem;
+  overflow-y: auto;
+}
+.item {
+  display: grid;
+  grid-template-columns: 2.8rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.45rem 0.6rem 0.45rem 0.45rem;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.itemOn {
+  background: #f2f3ee;
+}
+.thumb {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 10px;
+  background: #f6f7f3;
+  overflow: hidden;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: none;
+}
+.thumb > div {
+  width: auto;
+  height: 90%;
+}
+.itemText {
+  display: grid;
+  min-width: 0;
+}
+.itemText small {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a8a84;
+}
+.itemName {
+  overflow: hidden;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.itemName mark {
+  background: none;
+  color: var(--green-ink);
+  font-weight: 800;
+}
+.itemEnd {
+  text-align: right;
+}
+
+.price {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 0 0.4rem;
+  font-size: 0.85rem;
+}
+.price s {
+  font-size: 0.72rem;
+  color: #8a8a84;
+}
+.price strong {
+  font-weight: 800;
+}
+.price em {
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--green-ink);
+}
+.out {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #b42318;
+}
+
+/* ---------- prévia do produto destacado ---------- */
+.preview {
+  align-self: stretch;
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+  padding: 1rem;
+  border-left: 1px solid rgba(17, 17, 17, 0.08);
+  background: #fafaf7;
+}
+.previewImg {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 9.5rem;
+  padding: 0.6rem;
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(70% 60% at 50% 45%, #fff, #ecede6);
+}
+.previewImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.previewImg > div:first-child {
+  width: auto;
+  height: 100%;
+}
+.badge {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: var(--green);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+.previewInfo {
+  display: grid;
+  gap: 0.35rem;
+}
+.previewInfo small {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a8a84;
+}
+.previewInfo h3 {
+  font-family: var(--f-cond);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.size {
+  font-size: 0.8rem;
+  color: #6b6b66;
+}
+.previewInfo .price {
+  justify-content: flex-start;
+  font-size: 1.05rem;
+}
+.options {
+  font-size: 0.78rem;
+  color: #555a51;
+}
+.stock {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--green-ink);
+}
+.stockLow {
+  color: #b54708;
+}
+.stockOut {
+  color: #b42318;
+}
+.open {
+  justify-self: start;
+  margin-top: 0.3rem;
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.open:hover {
+  background: var(--green);
+  color: #111;
+}
+
+/* poucos resultados (1–2): prévia deitada embaixo da lista; a aba fica do tamanho do conteúdo */
+.compact {
+  grid-template-columns: 1fr;
+  width: min(30rem, calc(100vw - 2 * var(--pad)));
+}
+.compact .list {
+  max-height: none;
+}
+.compact .preview {
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  border-left: 0;
+  border-top: 1px solid rgba(17, 17, 17, 0.08);
+}
+.compact .previewImg {
+  height: 8.5rem;
+}
+
+/* computador: a busca fica no canto direito da barra, então a aba abre alinhada pela direita */
+@media (min-width: 961px) {
+  .panel {
+    left: auto;
+    right: 0;
+  }
+}
+
+/* celular: só a lista (a prévia não cabe ao lado) */
+@media (max-width: 640px) {
+  .panel {
+    grid-template-columns: 1fr;
+  }
+  .preview {
+    display: none;
+  }
+  .tab {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}

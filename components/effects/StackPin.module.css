@@ -1,0 +1,7 @@
+/* computador: preso pela base enquanto o bloco seguinte passa por cima */
+@media (min-width: 861px) {
+  .pin {
+    position: sticky;
+    top: var(--pin-top, 0px);
+  }
+}

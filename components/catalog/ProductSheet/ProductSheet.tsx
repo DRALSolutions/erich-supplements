@@ -12,7 +12,8 @@ import {
 } from "@/lib/catalog/format";
 import type { Product } from "@/lib/catalog/types";
 import { cx } from "@/lib/cx";
-import { useCart, useScrollLock } from "../CartProvider";
+import { useCart } from "../CartProvider";
+import { useScrollLock } from "../useScrollLock";
 import { ProductImage } from "../ProductImage/ProductImage";
 import { QtyStepper } from "../QtyStepper/QtyStepper";
 import styles from "./ProductSheet.module.css";

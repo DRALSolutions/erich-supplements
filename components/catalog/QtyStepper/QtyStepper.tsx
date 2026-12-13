@@ -1,7 +1,6 @@
 import { cx } from "@/lib/cx";
 import styles from "./QtyStepper.module.css";
 
-/** Botões − quantidade + */
 export function QtyStepper({
   value,
   onChange,

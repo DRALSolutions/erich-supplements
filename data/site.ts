@@ -10,7 +10,11 @@ export const links = {
   whatsapp: "https://wa.me/message/2SSBLUJ5IKQDA1",
   /** quem fez o site (crédito no rodapé) */
   dral: "https://www.instagram.com/dralsolutions/",
-  maps: "https://www.google.com/maps/search/?api=1&query=Rua+Schwartz+Vieira+292+Porci%C3%BAncula+RJ",
+  maps: "https://maps.app.goo.gl/cHgQC7d5hzQexoYy9",
+  /** páginas legais (app/privacidade, app/termos, app/trocas) */
+  privacy: "/privacidade",
+  terms: "/termos",
+  returns: "/trocas",
 } as const;
 
 /**
@@ -53,7 +57,33 @@ export const site = {
     street: "Rua Schwartz Vieira, 292",
     city: "Porciúncula/RJ",
   },
+  /** Identificação da empresa (rodapé e páginas legais), como no cartão CNPJ. */
+  company: {
+    legalName: "66.345.251 Jarbas Gomes de Melo",
+    cnpj: "66.345.251/0001-16",
+    /**
+     * Canal de privacidade (LGPD): e-mail para pedidos sobre dados pessoais.
+     * Vazio: as páginas indicam o WhatsApp da loja.
+     */
+    privacyEmail: "",
+  },
 } as const;
+
+/** Data da última revisão das páginas legais (aparece no topo de cada uma). */
+export const legalUpdatedAt = "11 de dezembro de 2026";
+
+/** "Razão social · CNPJ … · endereço", só com o que estiver preenchido. */
+export function companyLine() {
+  const { legalName, cnpj } = site.company;
+  return [legalName || site.name, cnpj && `CNPJ ${cnpj}`, `${site.address.street}, ${site.address.city}`]
+    .filter(Boolean)
+    .join(" · ");
+}
+
+/** Canal de privacidade: e-mail, se houver; senão o WhatsApp da loja. */
+export const privacyChannel = site.company.privacyEmail
+  ? { label: site.company.privacyEmail, href: `mailto:${site.company.privacyEmail}` }
+  : { label: "WhatsApp da loja", href: links.whatsapp };
 
 export type Category = {
   title: string[];

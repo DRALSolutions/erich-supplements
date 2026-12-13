@@ -5,12 +5,11 @@ import { cx } from "@/lib/cx";
 import styles from "./HorizontalRail.module.css";
 
 /**
- * Rolagem lateral presa na tela (computador e celular):
+ * Rolagem lateral presa na tela (só no computador):
  * enquanto a página rola para baixo, o bloco fica parado e os itens andam para o lado.
  * Altura do bloco = 1 tela + o quanto a trilha precisa andar.
  * Extras: o card em foco fica em destaque e a trilha "entorta" de leve conforme a velocidade da rolagem.
- * Em telas muito baixas (celular deitado), onde os cards não cabem presos,
- * vira uma faixa normal que se arrasta com o dedo.
+ * No celular/tablet (e em telas muito baixas) vira uma faixa normal que se arrasta com o dedo.
  *
  * Atenção: nenhum elemento acima pode ter `overflow: hidden` (quebra o "sticky");
  * use `overflow: clip` no lugar.
@@ -31,8 +30,8 @@ export function HorizontalRail({
     const p = pin.current;
     const t = track.current;
     if (!p || !t) return;
-    // presa na tela sempre que couber na altura (mesmo valor do CSS)
-    const pinnable = matchMedia("(min-height: 500px)");
+    // presa na tela só no computador e quando couber na altura (mesmos valores do CSS)
+    const pinnable = matchMedia("(min-height: 500px) and (min-width: 961px)");
     const still = matchMedia("(prefers-reduced-motion: reduce)");
     let distance = 0;
     let raf = 0;
