@@ -36,13 +36,14 @@ Textos, links, fotos e dados da loja ficam em **`data/site.ts`**:
 | Cards de categoria da home | `categories` (links via `catalogFor` / `catalogCategories`) |
 | "Mais pedidos" da home | `products` |
 | Produtos da marca (Linha Erich) | `brandProducts` |
-| Fotos das categorias no catálogo | `catalogCategoryPhotos` |
 | Horários | `openingHours` |
 | Fotos da loja | `heroPhoto`, `galleryPhotos` |
 
 Foto sem `src` aparece como um marcador com o nome dela (`components/ui/PhotoSlot`).
 
 Os cards de categoria da home abrem o `/catalogo` filtrado. `catalogCategories` guarda o nome da categoria da planilha em slug (ex.: "Pré-treino" → `pre-treino`); se a categoria deixar de existir, o link abre o catálogo sem filtro.
+
+As fotos das categorias (home e topo do catálogo) vêm da coluna **Imagem (URL Cloudinary)** da aba Categorias da planilha. Categoria sem foto aparece com fundo escuro.
 
 Os textos legais descrevem o funcionamento atual do site (sem cadastro, sem analytics, sacola só no navegador, pedido pelo WhatsApp). Se isso mudar, atualize as páginas e `legalUpdatedAt`.
 

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { catalogCategoryPhotos } from "@/data/site";
 import type { Catalog } from "@/lib/catalog/types";
 import { cx } from "@/lib/cx";
 import styles from "./CatalogHero.module.css";
@@ -52,7 +51,8 @@ export function CatalogHero({ catalog }: { catalog: Catalog }) {
         data-lenis-prevent-horizontal
       >
         {catalog.categories.map((c, i) => {
-          const photo = catalogCategoryPhotos[c.slug];
+          // foto da coluna "Imagem" da aba Categorias
+          const photo = c.image;
           return (
             <Link
               key={c.slug}
@@ -62,11 +62,11 @@ export function CatalogHero({ catalog }: { catalog: Catalog }) {
               {photo && (
                 <Image
                   className={styles.photo}
-                  src={photo.src}
+                  src={photo}
                   alt=""
                   fill
                   sizes="(max-width: 640px) 60vw, 280px"
-                  style={{ objectPosition: photo.position ?? "center" }}
+                  unoptimized
                   priority={i < 3}
                 />
               )}
