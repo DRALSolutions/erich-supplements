@@ -5,7 +5,8 @@ import type { Catalog, CatalogCategory, Product } from "./types";
  * A planilha tem 3 abas, ligadas pelos IDs (maiúsculas, acentos e "(observações)" nos cabeçalhos não importam):
  *
  * Produtos
- * | ID | Nome | Marca | ID Categoria | Preço (R$) | Imagem (URL Cloudinary) | Descrição | Ativo | Destaque |
+ * | ID | Nome | Marca | ID Categoria | Preço (R$) | Imagem 1 (URL Cloudinary) | Imagem 2 (URL Cloudinary) | Descrição | Ativo | Destaque |
+ *   - Imagem 1: foto do card. Imagem 2: aparece ao passar o mouse. Só uma preenchida: ela vira a foto do card.
  *   - Ativo FALSE: o produto não aparece.
  *   - Destaque TRUE: selo "Destaque" e vem primeiro na ordem "Destaques".
  *   - Opcionais: Tamanho, Preço promocional, Opções (sabores separados por ";"), Tipo opção, Objetivo.
@@ -174,6 +175,17 @@ function unifier() {
     if (!first.has(key)) first.set(key, v);
     return first.get(key)!;
   };
+}
+
+/** "Imagem 1" (ou "Imagem") é a foto do card; "Imagem 2" aparece ao passar o mouse */
+function productImages(row: Record<string, string>) {
+  const [image = null, hoverImage = null] = [
+    pick(row, "imagem_1") || pick(row, "imagem"),
+    pick(row, "imagem_2"),
+  ]
+    .map(imageUrl)
+    .filter((url): url is string => url !== null);
+  return { image, hoverImage };
 }
 
 /** IDs comparados sem espaços e sem diferença de maiúsculas ("12", " 12 ", "12.0" do Sheets) */
@@ -427,7 +439,7 @@ export function rowsToCatalog(
       inStock,
       stock,
       lowStock,
-      image: imageUrl(pick(row, "imagem")),
+      ...productImages(row),
       order: i,
     });
   });

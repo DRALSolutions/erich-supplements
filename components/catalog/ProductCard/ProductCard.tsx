@@ -51,6 +51,17 @@ export function ProductCard({
             sizes="(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 22vw"
             priority={priority}
           />
+          {product.hoverImage && (
+            // segunda foto: aparece por cima da primeira ao passar o mouse
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              className={cx(styles.photo, styles.photoHover)}
+              src={product.hoverImage}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          )}
           <span className={styles.badges}>
             {!product.inStock ? (
               <span className={styles.badgeMuted}>Esgotado</span>
