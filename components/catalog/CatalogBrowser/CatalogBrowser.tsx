@@ -11,6 +11,7 @@ import { ActiveFilters } from "./ActiveFilters";
 import { CategoryNavigation } from "./CategoryNavigation";
 import { FacetFilters } from "./FacetFilters";
 import { ProductSearch } from "./ProductSearch";
+import { Pagination } from "./Pagination";
 import { ProductSort } from "./ProductSort";
 import { useCatalog } from "./useCatalog";
 import styles from "./CatalogBrowser.module.css";
@@ -37,7 +38,7 @@ export function CatalogBrowserStatic({ catalog }: { catalog: Catalog }) {
 }
 
 export function CatalogBrowser({ catalog, searchParams }: { catalog: Catalog; searchParams: URLSearchParams }) {
-  const { state, set, query, setQuery, results, facets, clearSearch, clearRefinements, hasRefinements } = useCatalog(
+  const { state, set, query, setQuery, results, page, facets, clearSearch, clearRefinements, hasRefinements } = useCatalog(
     catalog,
     searchParams,
   );
@@ -54,6 +55,12 @@ export function CatalogBrowser({ catalog, searchParams }: { catalog: Catalog; se
     set({ categoria: slug });
     const top = topRef.current;
     if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: "smooth" });
+  };
+
+  // troca de página: vai para o topo da vitrine
+  const goToPage = (pagina: number) => {
+    set({ pagina });
+    topRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
   const facetFilters = (
@@ -116,19 +123,33 @@ export function CatalogBrowser({ catalog, searchParams }: { catalog: Catalog; se
               <p className={styles.count} aria-live="polite">
                 <strong>{results.length}</strong> {results.length === 1 ? "produto" : "produtos"}
                 {state.q.trim() && <> para “{state.q.trim()}”</>}
+                {page.pages > 1 && (
+                  <>
+                    {" "}
+                    · mostrando {page.start + 1}–{page.start + page.items.length}
+                  </>
+                )}
               </p>
             </div>
           </header>
           <ActiveFilters catalog={catalog} state={state} set={set} />
 
           {results.length > 0 ? (
-            <ul className={styles.grid}>
-              {results.map((p, i) => (
-                <li key={p.id}>
-                  <ProductCard product={p} index={i + 1} onOpen={(prod) => set({ produto: prod.id })} priority={i < 4} />
-                </li>
-              ))}
-            </ul>
+            <>
+              <ul className={styles.grid}>
+                {page.items.map((p, i) => (
+                  <li key={p.id}>
+                    <ProductCard
+                      product={p}
+                      index={page.start + i + 1}
+                      onOpen={(prod) => set({ produto: prod.id })}
+                      priority={i < 4}
+                    />
+                  </li>
+                ))}
+              </ul>
+              <Pagination page={page.page} pages={page.pages} onChange={goToPage} />
+            </>
           ) : (
             <div className={styles.empty}>
               <p className={styles.emptyTitle}>Nada encontrado</p>
