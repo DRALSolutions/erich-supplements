@@ -30,8 +30,10 @@ export type Product = {
   stock: number | null;
   /** quantidade no estoque mínimo ou abaixo: "Últimas unidades" */
   lowStock: boolean;
-  /** URL da foto (PNG sem fundo fica melhor) */
+  /** URL da foto principal: "Imagem 1" (PNG sem fundo fica melhor) */
   image: string | null;
+  /** segunda foto ("Imagem 2"), mostrada ao passar o mouse no card */
+  hoverImage: string | null;
   /** posição na planilha (ordem "Destaques") */
   order: number;
 };

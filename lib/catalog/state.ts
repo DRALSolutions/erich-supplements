@@ -4,7 +4,7 @@ import type { Product } from "./types";
 
 /**
  * Estado do catálogo: uma única fonte de verdade, guardada na URL
- * (?categoria=&q=&marca=&objetivo=&promo=1&estoque=1&ordem=&produto=).
+ * (?categoria=&q=&marca=&objetivo=&promo=1&estoque=1&ordem=&pagina=&produto=).
  *
  * Fluxo: estado -> filtragem (RULES) -> ordenação (sortProducts) -> renderização.
  * Categorias navegam, a busca descobre, os filtros laterais refinam e a ordenação só organiza.
@@ -31,9 +31,14 @@ export type CatalogState = {
   estoque: boolean;
   /** organização: nunca tira produto da lista */
   ordem: Sort;
+  /** página da listagem (1, 2, 3…), PAGE_SIZE produtos por página */
+  pagina: number;
   /** produto aberto na ficha */
   produto: string;
 };
+
+/** máximo de produtos por página */
+export const PAGE_SIZE = 20;
 
 /** Os filtros laterais (o que "Limpar filtros" zera). Categoria, busca e ordem ficam. */
 export const NO_REFINEMENTS: Partial<CatalogState> = {
@@ -54,6 +59,7 @@ export function readState(sp: URLSearchParams): CatalogState {
     // "disponivel" era o nome antigo (links já compartilhados continuam valendo)
     estoque: sp.get("estoque") === "1" || sp.get("disponivel") === "1",
     ordem: SORTS.some((s) => s.value === ordem) ? (ordem as Sort) : "destaques",
+    pagina: Math.max(1, Math.floor(Number(sp.get("pagina"))) || 1),
     produto: sp.get("produto") ?? "",
   };
 }
@@ -67,6 +73,7 @@ export function toQuery(s: CatalogState) {
   if (s.promo) sp.set("promo", "1");
   if (s.estoque) sp.set("estoque", "1");
   if (s.ordem !== "destaques") sp.set("ordem", s.ordem);
+  if (s.pagina > 1) sp.set("pagina", String(s.pagina));
   if (s.produto) sp.set("produto", s.produto);
   const str = sp.toString();
   return str ? `?${str}` : "";
@@ -161,6 +168,14 @@ export function runCatalog(products: Product[], s: CatalogState) {
   };
 }
 export type Facets = ReturnType<typeof runCatalog>["facets"];
+
+/** Recorta a lista na página pedida (página fora do intervalo vira a última/primeira). */
+export function paginate<T>(list: T[], pagina: number, size = PAGE_SIZE) {
+  const pages = Math.max(1, Math.ceil(list.length / size));
+  const page = Math.min(Math.max(1, pagina), pages);
+  const start = (page - 1) * size;
+  return { items: list.slice(start, start + size), page, pages, start };
+}
 
 /**
  * Sugestões do autocomplete: os mesmos critérios da listagem (categoria e filtros ativos)

@@ -64,7 +64,7 @@ O site lê quatro abas **pelo nome** (`lib/catalog/get-catalog.ts` → `SHEET_TA
 
 | Aba | Colunas | Como o site usa |
 | --- | --- | --- |
-| **Produtos** | ID · Nome · Marca · ID Categoria · Preço (R$) · Imagem (URL Cloudinary) · Descrição · Ativo · Destaque | `Ativo` FALSE esconde o produto. `Destaque` TRUE mostra o selo "Destaque" e coloca o produto primeiro na ordem "Destaques". |
+| **Produtos** | ID · Nome · Marca · ID Categoria · Preço (R$) · Imagem 1 (URL Cloudinary) · Imagem 2 (URL Cloudinary) · Descrição · Ativo · Destaque | `Ativo` FALSE esconde o produto. `Destaque` TRUE mostra o selo "Destaque" e coloca o produto primeiro na ordem "Destaques". `Imagem 1` é a foto do card; `Imagem 2` aparece ao passar o mouse (no celular fica só a primeira). Com só uma das duas preenchida, ela vira a foto do card. |
 | **Categorias** | ID · Nome da categoria · Descrição · Ativa · Ordem de exibição | Os botões e cards de categoria seguem a `Ordem de exibição`. `Ativa` FALSE tira a categoria **e os produtos dela** do site. A descrição aparece quando a categoria é escolhida. Categoria sem produto ativo não aparece. |
 | **Estoque** | ID Produto · Quantidade · Estoque mínimo · Status (calculado) | Quantidade 0 (ou status "Esgotado") mostra **Esgotado**. Quantidade no mínimo ou abaixo mostra **Últimas unidades**. A sacola não deixa pedir mais do que a quantidade. Produto sem linha no Estoque aparece como disponível. |
 | **Promocoes** (ou Promoções) | ID Promoção · ID Produto · Preço promocional (R$) · Desconto (%) · Data início · Data fim · Ativa · Descrição | Vale só com `Ativa` TRUE e com a data de hoje (horário de Brasília) entre início e fim, **os dois dias inclusive**. Data vazia = sem limite daquele lado. O preço promocional tem prioridade; sem ele, aplica o `Desconto (%)` sobre o preço da aba Produtos. Só vale se ficar abaixo do preço normal. Se duas promoções valerem ao mesmo tempo para o mesmo produto, fica a mais barata. No site: preço antigo riscado, selo "-X%", filtro "Em promoção", "Oferta até dd/mm" no card e a descrição + validade no detalhe. Datas aceitas: `2026-12-31` ou `31/12/2026`. |
@@ -74,6 +74,7 @@ O site lê quatro abas **pelo nome** (`lib/catalog/get-catalog.ts` → `SHEET_TA
 - Colunas opcionais na aba Produtos: `Tamanho`, `Preço promocional`, `Opções` (sabores separados por `;`), `Tipo opção` (padrão "Sabor"), `Objetivo` (separados por `;`). Quando existem, aparecem o seletor de sabor, o desconto e o filtro de objetivo.
 - Se as abas Categorias/Estoque não existirem, o site usa só a aba Produtos (com uma coluna `Categoria` escrita por extenso).
 - O pedido pelo WhatsApp **não** baixa o estoque: a quantidade é atualizada à mão na aba Estoque.
+- A vitrine mostra no máximo **20 produtos por página** (`PAGE_SIZE` em `lib/catalog/state.ts`). A página fica na URL (`?pagina=2`) e volta para a 1 ao buscar, trocar de categoria, filtrar ou mudar a ordem.
 
 O site lê a planilha no servidor e guarda em cache por alguns minutos (`cacheLife("minutes")`): uma alteração (inclusive uma promoção começando ou terminando) aparece pouco depois, sem novo deploy. Sem `CATALOG_SHEET_URL`, o catálogo fica vazio.
 

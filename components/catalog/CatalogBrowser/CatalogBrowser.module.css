@@ -466,6 +466,76 @@
   gap: clamp(1.75rem, 3vw, 2.75rem) clamp(1rem, 2vw, 1.5rem);
 }
 
+/* paginação (20 produtos por página) */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.pagination ol {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pageNum,
+.pageStep {
+  min-width: 2.9rem;
+  height: 2.9rem;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  border: 1.5px solid #e2e4dc;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.pageNum:hover,
+.pageStep:hover:not(:disabled) {
+  border-color: #111;
+}
+.pageNum[aria-current="page"] {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+.pageStep {
+  font-size: 1.1rem;
+}
+.pageStep:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.pageGap {
+  min-width: 1.5rem;
+  text-align: center;
+  color: #8a8a84;
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .pagination {
+    gap: 0.3rem;
+  }
+  .pagination ol {
+    gap: 0.2rem;
+  }
+  .pageNum,
+  .pageStep {
+    min-width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
 /* nada encontrado */
 .empty {
   display: grid;
