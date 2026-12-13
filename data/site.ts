@@ -88,9 +88,9 @@ export const privacyChannel = site.company.privacyEmail
 export type Category = {
   title: string[];
   description: string;
+  /** categoria da planilha (slug): o link e a foto do card ("Imagem" da aba Categorias) vêm dela */
+  slug: string;
   href: string;
-  /** Foto que preenche o card inteiro. `position` = parte da foto que fica visível no recorte. */
-  image: { src: string; alt: string; position?: string };
   variant?: "big" | "wide";
 };
 
@@ -98,43 +98,27 @@ export const categories: Category[] = [
   {
     title: ["Whey", "Protein"],
     description: "Proteína pura para recuperação e ganho de massa magra.",
+    slug: catalogCategories.whey,
     href: catalogFor(catalogCategories.whey),
-    image: {
-      src: "/images/categorias/whey-morango.webp",
-      alt: "Pote de Whey 100% Pure sabor morango com morangos e respingos de leite",
-      position: "center 45%",
-    },
     variant: "big",
   },
   {
     title: ["Creatina"],
     description: "Mais força e desempenho no treino.",
+    slug: catalogCategories.creatina,
     href: catalogFor(catalogCategories.creatina),
-    image: {
-      src: "/images/categorias/creatina.webp",
-      alt: "Mão servindo creatina Max Titanium com pó subindo sobre os potes",
-      position: "center 62%",
-    },
   },
   {
     title: ["Pré-treino"],
     description: "Foco e energia do início ao fim.",
+    slug: catalogCategories.preTreino,
     href: catalogFor(catalogCategories.preTreino),
-    image: {
-      src: "/images/categorias/pre-treino.webp",
-      alt: "Mãos segurando um pote de gomas de energia contra o céu azul",
-      position: "center 40%",
-    },
   },
   {
     title: ["Snacks proteicos"],
     description: "Barrinhas, pastas e bebidas com muito sabor e proteína.",
+    slug: catalogCategories.snacks,
     href: catalogFor(catalogCategories.snacks),
-    image: {
-      src: "/images/categorias/snacks.webp",
-      alt: "Caixa aberta de barrinhas de proteína Bold de vários sabores",
-      position: "center 42%",
-    },
     variant: "wide",
   },
 ];

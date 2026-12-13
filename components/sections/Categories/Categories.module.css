@@ -21,6 +21,13 @@
   background: var(--surface);
 }
 
+/* categoria sem "Imagem" na planilha */
+.plain {
+  background:
+    radial-gradient(circle at 80% 15%, rgba(12, 182, 2, 0.45), transparent 50%),
+    linear-gradient(160deg, #1d221d, #0b0d0b);
+}
+
 /* foto de fundo */
 .photo {
   z-index: -2;
