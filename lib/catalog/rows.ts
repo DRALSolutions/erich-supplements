@@ -11,8 +11,9 @@ import type { Catalog, CatalogCategory, Product } from "./types";
  *   - Opcionais: Tamanho, Preço promocional, Opções (sabores separados por ";"), Tipo opção, Objetivo.
  *
  * Categorias
- * | ID | Nome da categoria | Descrição | Ativa | Ordem de exibição |
+ * | ID | Nome da categoria | Descrição | Ativa | Ordem de exibição | Imagem (opcional) |
  *   - Ativa FALSE: a categoria e os produtos dela saem do site.
+ *   - Imagem: URL da foto (Cloudinary ou Drive), usada nos cards de categoria da home e do catálogo.
  *
  * Promocoes
  * | ID Promoção | ID Produto | Preço promocional (R$) | Desconto (%) | Data início | Data fim | Ativa | Descrição |
@@ -183,6 +184,7 @@ type CategoryInfo = {
   description: string;
   active: boolean;
   order: number;
+  image: string | null;
 };
 type StockInfo = {
   qty: number | null;
@@ -203,6 +205,7 @@ function readCategories(rows: Record<string, string>[]) {
       description: pick(row, "descricao"),
       active: parseYes(pick(row, "ativo")),
       order: parseCount(pick(row, "ordem")) ?? 1000 + i,
+      image: imageUrl(pick(row, "imagem")),
     });
   });
   return byId;
@@ -340,7 +343,7 @@ export function rowsToCatalog(
   /** dados da categoria (descrição e ordem) pelo nome já unificado */
   const categoryMeta = new Map<
     string,
-    { description: string; order: number }
+    { description: string; order: number; image: string | null }
   >();
 
   productRows.map(canonical).forEach((row, i) => {
@@ -362,6 +365,7 @@ export function rowsToCatalog(
           categoryMeta.set(category, {
             description: info.description,
             order: info.order,
+            image: info.image,
           });
       }
     }
@@ -437,18 +441,26 @@ export function rowsToCatalog(
       slug: slugify(name),
       description: categoryMeta.get(name)?.description ?? "",
       order: categoryMeta.get(name)?.order ?? 10_000 + i,
+      image: categoryMeta.get(name)?.image ?? null,
     }))
     .sort((a, b) => a.order - b.order)
-    .map(({ name, count, slug, description }) => ({
+    .map(({ name, count, slug, description, image }) => ({
       name,
       count,
       slug,
       description,
+      image,
     }));
+
+  const categoryImages: Record<string, string> = {};
+  for (const info of categoryById?.values() ?? [])
+    if (info.active && info.image)
+      categoryImages[slugify(info.name)] = info.image;
 
   return {
     products,
     categories,
+    categoryImages,
     brands: countBy(products, (p) => (p.brand ? [p.brand] : [])).sort((a, b) =>
       a.name.localeCompare(b.name, "pt-BR"),
     ),

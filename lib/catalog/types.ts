@@ -41,11 +41,15 @@ export type CatalogCategory = {
   name: string;
   count: number;
   description: string;
+  /** foto da coluna "Imagem" da aba Categorias */
+  image: string | null;
 };
 
 export type Catalog = {
   products: Product[];
   categories: CatalogCategory[];
+  /** foto de cada categoria ativa da aba Categorias (mesmo sem produto), pelo slug do nome */
+  categoryImages: Record<string, string>;
   brands: { name: string; count: number }[];
   goals: { name: string; count: number }[];
 };
