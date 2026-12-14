@@ -13,13 +13,16 @@ export function ProductImage({
   sizes,
   className,
   priority,
+  src = product.image,
 }: {
   product: Product;
+  /** outra foto do mesmo produto (ex.: a "Imagem 2"); padrão: a foto principal */
+  src?: string | null;
   sizes: string;
   className?: string;
   priority?: boolean;
 }) {
-  if (!product.image) {
+  if (!src) {
     return (
       <div className={cx(styles.placeholder, className)} aria-hidden="true">
         <span className={styles.brand}>{product.brand || "Erich"}</span>
@@ -31,13 +34,13 @@ export function ProductImage({
   return (
     <Image
       className={cx(styles.img, className)}
-      src={product.image}
+      src={src}
       alt={`${product.name}${product.brand ? ` ${product.brand}` : ""}${product.size ? ` ${product.size}` : ""}`}
       width={600}
       height={824}
       sizes={sizes}
       priority={priority}
-      unoptimized={/^https?:\/\//.test(product.image)}
+      unoptimized={/^https?:\/\//.test(src)}
     />
   );
 }

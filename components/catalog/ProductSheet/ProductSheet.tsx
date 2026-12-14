@@ -65,6 +65,11 @@ function SheetBody({
   );
   const [qty, setQty] = useState(1);
   const [missing, setMissing] = useState(false);
+  // fotos do produto: "Imagem 1" e, se tiver, "Imagem 2"
+  const photos = [product.image, product.hoverImage].filter(
+    (url): url is string => !!url,
+  );
+  const [shown, setShown] = useState(0);
   const off = discount(product);
   const mustChoose = product.options.length > 1 && !option;
   // não deixa pedir mais do que tem no estoque (contando o que já está na sacola)
@@ -97,10 +102,30 @@ function SheetBody({
 
       <div className={styles.media}>
         <ProductImage
+          key={shown}
           product={product}
+          src={photos[shown] ?? null}
+          className={styles.photo}
           sizes="(max-width: 760px) 80vw, 40vw"
           priority
         />
+        {photos.length > 1 && (
+          <div className={styles.thumbs} role="group" aria-label="Fotos do produto">
+            {photos.map((url, i) => (
+              <button
+                key={url}
+                type="button"
+                className={cx(styles.thumb, i === shown && styles.thumbOn)}
+                onClick={() => setShown(i)}
+                aria-label={`Foto ${i + 1} de ${photos.length}`}
+                aria-pressed={i === shown}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- miniatura de link externo */}
+                <img src={url} alt="" loading="lazy" />
+              </button>
+            ))}
+          </div>
+        )}
         {off > 0 && product.inStock && (
           <span className={styles.off}>-{off}%</span>
         )}
