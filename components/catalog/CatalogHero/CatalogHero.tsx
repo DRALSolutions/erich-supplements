@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Catalog } from "@/lib/catalog/types";
 import { cx } from "@/lib/cx";
+import { DragScroll } from "../DragScroll";
 import styles from "./CatalogHero.module.css";
 
 const notes = [
@@ -44,7 +45,7 @@ export function CatalogHero({ catalog }: { catalog: Catalog }) {
         </div>
       </div>
 
-      <nav
+      <DragScroll
         className={styles.cats}
         aria-label="Categorias em destaque"
         // só o gesto lateral fica com a faixa; a rodinha (vertical) continua rolando a página
@@ -83,7 +84,7 @@ export function CatalogHero({ catalog }: { catalog: Catalog }) {
             </Link>
           );
         })}
-      </nav>
+      </DragScroll>
     </section>
   );
 }

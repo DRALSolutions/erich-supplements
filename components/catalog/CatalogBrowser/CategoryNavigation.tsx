@@ -1,5 +1,6 @@
 import type { CatalogCategory } from "@/lib/catalog/types";
 import { cx } from "@/lib/cx";
+import { DragScroll } from "../DragScroll";
 import styles from "./CatalogBrowser.module.css";
 
 /**
@@ -19,7 +20,7 @@ export function CategoryNavigation({
   const items = [{ slug: "", name: "Tudo" }, ...categories];
   return (
     // só o gesto lateral fica com a faixa; a rodinha (vertical) continua rolando a página
-    <nav className={styles.chips} aria-label="Categorias" data-lenis-prevent-horizontal>
+    <DragScroll className={styles.chips} aria-label="Categorias" data-lenis-prevent-horizontal>
       {items.map((c) => {
         const on = value === c.slug;
         return (
@@ -34,6 +35,6 @@ export function CategoryNavigation({
           </button>
         );
       })}
-    </nav>
+    </DragScroll>
   );
 }
