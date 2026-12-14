@@ -44,6 +44,11 @@
   .track {
     width: auto;
     overflow-x: auto;
+    /* só anda para o lado: sem isso a faixa também rolava um pouco na vertical */
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    /* espaço para a sombra no chão dos cards, que o overflow-y cortaria */
+    padding-bottom: 0.75rem;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
