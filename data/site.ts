@@ -48,7 +48,7 @@ export const site = {
    * Usado pela sacola do catálogo para abrir a conversa já com o pedido escrito.
    * Vazio: o WhatsApp abre com a mensagem e pede para escolher o contato.
    */
-  whatsappNumber: "",
+  whatsappNumber: "5522998120449",
   logo: "/images/logo.webp",
   address: {
     street: "Rua Schwartz Vieira, 292",
