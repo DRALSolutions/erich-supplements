@@ -1,6 +1,7 @@
 import { BrandStrip } from "@/components/ui/BrandStrip/BrandStrip";
 import { links, site } from "@/data/site";
 import { OpeningHours, StoreStatus } from "./OpeningHours";
+import { Tribute } from "./Tribute";
 import styles from "./Info.module.css";
 
 /** Visite: faixa da marca no topo; palavra gigante + status ao vivo; à direita horários e endereço. */
@@ -39,6 +40,8 @@ export function Info() {
           </div>
         </div>
       </div>
+
+      <Tribute />
       </section>
     </>
   );

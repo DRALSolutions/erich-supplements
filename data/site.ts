@@ -66,8 +66,19 @@ export const site = {
   },
 } as const;
 
+/** Votos de sucesso recebidos na inauguração (quadro no bloco "Visite"). O trecho é cópia fiel do documento. */
+export const tribute = {
+  image: { src: "/images/votos-de-sucesso.webp", width: 996, height: 1220 },
+  /** só o papel, sem a moldura: é o que abre para ler */
+  paper: { src: "/images/votos-de-sucesso-papel.webp", width: 713, height: 953 },
+  quote: "Que essa inauguração seja o primeiro passo de uma história de muitas realizações.",
+  author: "Jefferson Antônio Soares Moreira",
+  role: "Vereador da Câmara Municipal de Porciúncula",
+  date: "12 de agosto de 2026",
+} as const;
+
 /** Data da última revisão das páginas legais (aparece no topo de cada uma). */
-export const legalUpdatedAt = "13 de dezembro de 2026";
+export const legalUpdatedAt = "14 de dezembro de 2026";
 
 /** "Razão social · CNPJ … · endereço", só com o que estiver preenchido. */
 export function companyLine() {
