@@ -75,7 +75,7 @@
   }
 }
 
-/* texto dentro da imagem; só aparece no slide do meio */
+/* texto dentro da imagem; visível também nos vizinhos, para o slide já entrar pronto */
 .caption {
   position: absolute;
   inset: auto 0 0;
@@ -84,8 +84,6 @@
   padding: 8rem clamp(1.25rem, 2vw, 2.25rem) clamp(1.25rem, 2vw, 2rem);
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.72) 45%, rgba(0, 0, 0, 0.9));
   color: #fff;
-  opacity: 0;
-  transition: opacity 0.4s;
 }
 /* ocupa a altura toda: logo no alto, título e botão embaixo */
 .cutout .caption {
@@ -105,10 +103,6 @@
     right: 45%;
     background: none;
   }
-}
-.active .caption {
-  opacity: 1;
-  transition-delay: 0.3s;
 }
 .headline {
   font-family: var(--f-cond);

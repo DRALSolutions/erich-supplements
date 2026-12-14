@@ -95,13 +95,15 @@ export function StoreCarousel() {
                   alt={slide.photo.alt}
                   fill
                   sizes="(max-width: 860px) 86vw, 58vw"
+                  // são poucas fotos: carrega todas já, senão a próxima entra preta e a foto chega no meio da animação
+                  loading="eager"
                   draggable={false}
                   style={{ objectPosition: slide.photo.position }}
                 />
               </div>
               <figcaption className={styles.caption}>
                 {slide.logo && (
-                  <Image className={styles.logo} src={site.logo} alt={site.name} width={1920} height={819} sizes="300px" draggable={false} />
+                  <Image className={styles.logo} src={site.logo} alt={site.name} width={1920} height={819} sizes="300px" loading="eager" draggable={false} />
                 )}
                 <p className={styles.headline}>{slide.headline}</p>
                 <div className={styles.info}>
