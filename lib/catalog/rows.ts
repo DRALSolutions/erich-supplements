@@ -323,6 +323,12 @@ function bestPromotion(price: number, promos: Promotion[] | undefined) {
   return best;
 }
 
+/**
+ * TEMPORÁRIO: true mostra no catálogo todas as categorias ativas da aba Categorias,
+ * mesmo sem produto cadastrado (só para ver como fica). Volte para false depois.
+ */
+export const SHOW_EMPTY_CATEGORIES = true;
+
 export type SheetTables = {
   /** aba Promocoes (opcional) */
   promotions?: Record<string, string>[] | null;
@@ -444,9 +450,28 @@ export function rowsToCatalog(
     });
   });
 
+  // TEMPORÁRIO (prévia): mostra também as categorias ativas da aba Categorias sem nenhum produto
+  const emptyCategories: { name: string; count: number }[] = [];
+  if (SHOW_EMPTY_CATEGORIES)
+    for (const info of categoryById?.values() ?? []) {
+      if (!info.active) continue;
+      const name = sameCategory(info.name);
+      if (!categoryMeta.has(name))
+        categoryMeta.set(name, {
+          description: info.description,
+          order: info.order,
+          image: info.image,
+        });
+      if (!products.some((p) => p.category === name))
+        emptyCategories.push({ name, count: 0 });
+    }
+
   // categorias: na "Ordem de exibição" da aba Categorias (ou na ordem em que aparecem nos produtos);
-  // só as que têm produto no site
-  const categories: CatalogCategory[] = countBy(products, (p) => [p.category])
+  // só as que têm produto no site (a não ser com SHOW_EMPTY_CATEGORIES)
+  const categories: CatalogCategory[] = [
+    ...countBy(products, (p) => [p.category]),
+    ...emptyCategories,
+  ]
     .map(({ name, count }, i) => ({
       name,
       count,

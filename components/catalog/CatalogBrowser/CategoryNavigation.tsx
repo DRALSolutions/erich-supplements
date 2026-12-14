@@ -4,8 +4,8 @@ import styles from "./CatalogBrowser.module.css";
 
 /**
  * Navegação entre categorias: uma por vez, sem contadores.
- * Só aparecem categorias que têm produto cadastrado (contagem do catálogo inteiro,
- * nunca a dos filtros ativos: categoria sem resultado agora continua visível).
+ * Mostra as categorias do catálogo inteiro (não as dos filtros ativos: categoria
+ * sem resultado agora continua visível). Quais entram é decidido em lib/catalog/rows.ts.
  */
 export function CategoryNavigation({
   categories,
@@ -16,7 +16,7 @@ export function CategoryNavigation({
   value: string;
   onChange: (slug: string) => void;
 }) {
-  const items = [{ slug: "", name: "Tudo" }, ...categories.filter((c) => c.count > 0)];
+  const items = [{ slug: "", name: "Tudo" }, ...categories];
   return (
     // só o gesto lateral fica com a faixa; a rodinha (vertical) continua rolando a página
     <nav className={styles.chips} aria-label="Categorias" data-lenis-prevent-horizontal>
