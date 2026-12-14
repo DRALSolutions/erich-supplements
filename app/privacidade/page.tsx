@@ -74,7 +74,8 @@ export default function PrivacyPage() {
             própria.
           </li>
           <li>
-            <strong>Hospedagem do site</strong> e serviços do Google, de onde vêm as fotos dos produtos.
+            <strong>Hospedagem do site</strong> e os serviços que guardam as fotos dos produtos (Cloudinary e Google),
+            que recebem os dados técnicos de acesso quando a página carrega.
           </li>
           <li>
             <strong>Entregador</strong>, com nome, telefone, endereço e localização (se informada), quando você escolhe entrega.

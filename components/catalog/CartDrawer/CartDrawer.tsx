@@ -207,6 +207,8 @@ export function CartDrawer() {
                 Finalizar pelo WhatsApp
               </a>
               <p className={styles.fine}>
+                {lines.some((l) => l.product.promoPrice) &&
+                  "O preço promocional pode valer só para algumas formas de pagamento. "}
                 Pagamento e entrega são combinados na conversa.{" "}
                 {!quick && (
                   <button type="button" onClick={clear}>

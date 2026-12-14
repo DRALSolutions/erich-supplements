@@ -35,8 +35,12 @@ export default function TermsPage() {
           <li>A disponibilidade é confirmada na conversa antes de fechar o pedido.</li>
           <li>Promoções valem no período informado no próprio produto e enquanto durar o estoque.</li>
           <li>
-            Se houver um erro evidente de preço ou de informação, avisamos antes de confirmar o pedido, e você decide se
-            mantém a compra.
+            Dependendo da promoção, o preço promocional vale <strong>só para algumas formas de pagamento</strong>. Quais são
+            elas e o valor final são informados no WhatsApp, antes de você confirmar o pedido.
+          </li>
+          <li>
+            Se houver um erro evidente de preço ou de informação, avisamos antes de confirmar o pedido. A compra só segue
+            com o preço e a informação corretos, se você concordar.
           </li>
           <li>As fotos são ilustrativas; vale a descrição e o rótulo do produto.</li>
         </ul>

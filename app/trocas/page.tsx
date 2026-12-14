@@ -26,22 +26,33 @@ export default function ReturnsPage() {
     >
       <LegalSection title="Direito de arrependimento (7 dias)">
         <p>
-          Nas compras feitas <strong>fora da loja física</strong> (pedido pelo WhatsApp com entrega), você pode desistir
-          em até <strong>7 dias corridos a partir do recebimento</strong>, sem precisar explicar o motivo (art. 49 do
-          CDC).
+          Nas compras fechadas <strong>fora da loja física</strong> (pedido pelo WhatsApp com entrega, ou pago à
+          distância e retirado na loja), você pode desistir em até{" "}
+          <strong>7 dias corridos a partir do recebimento</strong>, sem precisar explicar o motivo (art. 49 do CDC).
+          Compra escolhida e paga no balcão não entra nesta regra.
         </p>
         <ul>
-          <li>Devolvemos o valor pago integralmente, incluindo a taxa de entrega.</li>
+          <li>Para desistir, basta avisar pelo WhatsApp dentro dos 7 dias.</li>
+          <li>O transporte da devolução é por conta da loja.</li>
+          <li>Devolvemos o valor pago integralmente, incluindo a taxa de entrega, assim que o produto voltar.</li>
           <li>O reembolso é feito pelo mesmo meio de pagamento ou por outro combinado com você.</li>
-          <li>Devolva o produto com o que veio junto (embalagem, brindes e nota fiscal).</li>
+          <li>
+            Por ser alimento, o suplemento deve voltar <strong>lacrado e sem consumo</strong>.
+          </li>
+          <li>
+            Roupas e acessórios da Linha Erich devem voltar <strong>sem uso</strong> e com a etiqueta, se tiver.
+          </li>
+          <li>Devolva o produto com o que veio junto (embalagem e brindes) e a nota fiscal ou outro comprovante da compra.</li>
         </ul>
       </LegalSection>
 
       <LegalSection title="Produto com defeito, avariado ou vencido">
         <p>
-          Suplementos são produtos não duráveis. Você tem <strong>30 dias</strong> para reclamar de um problema
-          aparente, contados do recebimento, ou da descoberta, se for um problema que não dava para ver na hora (art. 26
-          do CDC). Exemplos: lacre rompido, embalagem danificada, produto vencido ou diferente do pedido.
+          Você tem <strong>30 dias</strong> para reclamar de um problema aparente em suplementos e outros alimentos, e{" "}
+          <strong>90 dias</strong> em produtos duráveis, como camisetas, bonés e coqueteleiras. O prazo conta do
+          recebimento, ou da descoberta, se for um problema que não dava para ver na hora (art. 26 do CDC). Exemplos:
+          lacre rompido ou embalagem danificada na entrega, produto diferente do pedido ou já vencido na data da entrega
+          ou da retirada.
         </p>
         <p>
           Confirmado o problema, você escolhe entre a <strong>troca</strong> por um produto igual, a{" "}
@@ -55,7 +66,7 @@ export default function ReturnsPage() {
         <p>
           Nas compras feitas na loja física, a lei não garante troca por gosto, sabor ou tamanho. Mesmo assim, fale com a
           gente: avaliamos caso a caso, desde que o produto esteja <strong>lacrado, sem uso e dentro da validade</strong>,
-          com a nota fiscal.
+          com a nota fiscal ou outro comprovante da compra.
         </p>
       </LegalSection>
 
