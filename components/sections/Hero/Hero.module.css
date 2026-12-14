@@ -205,22 +205,85 @@
   padding-left: 0.5em;
 }
 
-/* ---------- foto grande abaixo do hero (ponta a ponta) ---------- */
-.bigPhoto {
-  height: min(88vh, 900px);
+/* ---------- fotos da loja abaixo do hero (ponta a ponta) ---------- */
+/* celular: foto larga, frase e as duas verticais lado a lado */
+.photos {
+  position: relative;
+  display: grid;
+  grid-template:
+    "inside inside"
+    "statement statement"
+    "shelves counter"
+    / minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 4px;
+  background: var(--white);
+  color: #111;
+}
+.inside {
+  grid-area: inside;
+  aspect-ratio: 16 / 9;
+}
+.shelves {
+  grid-area: shelves;
+  aspect-ratio: 3 / 4;
+}
+.counter {
+  grid-area: counter;
+  aspect-ratio: 3 / 4;
+}
+.statement {
+  grid-area: statement;
+  display: grid;
+  gap: 0.75rem;
+  padding: 2rem var(--pad);
+}
+.statement h2 {
+  font-family: var(--f-cond);
+  font-weight: 400;
+  font-size: clamp(2.6rem, min(4.6vw, 9vh), 5.5rem);
+  line-height: 1.08;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.statement em {
+  font-style: normal;
+  color: var(--green-ink);
+}
+.statement p {
+  max-width: 34rem;
+  font-family: var(--f-sans);
+  color: #6b6b66;
 }
 
-/* transição empilhada (só no computador): hero presa, foto sobe por cima, sem bordas arredondadas */
+/* computador: tudo numa tela só; hero presa, as fotos sobem por cima */
 @media (min-width: 861px) {
   .stack .hero {
     position: sticky;
     top: 0;
   }
-  .stack .bigPhoto {
+  .photos {
     z-index: 5;
+    grid-template:
+      "inside counter" minmax(0, 1.15fr)
+      "statement counter" auto
+      "shelves counter" minmax(0, 1fr)
+      / minmax(0, 1.5fr) minmax(0, 1fr);
     height: 100vh;
     height: 100svh;
     box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.18);
+  }
+  .photos figure {
+    aspect-ratio: auto;
+  }
+  .statement {
+    padding-block: clamp(1rem, 3vh, 2rem);
+  }
+  /* recorte baixo e largo: centraliza no que importa de cada foto */
+  .inside img {
+    object-position: center 42%;
+  }
+  .shelves img {
+    object-position: center 51%;
   }
 }
 

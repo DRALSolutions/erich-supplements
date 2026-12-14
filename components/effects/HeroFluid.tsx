@@ -5,8 +5,8 @@ import { startFluid } from "@/lib/fluid";
 
 /**
  * Camada de "água colorida" atrás do texto da hero.
- * Ouve o mouse/dedo na seção inteira (o elemento pai).
- * Desligada para quem pede menos movimento no sistema.
+ * Ouve o mouse na seção inteira (o elemento pai).
+ * Desligada no celular/tablet (tela de toque ou estreita) e para quem pede menos movimento.
  */
 export function HeroFluid({ className }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -15,7 +15,7 @@ export function HeroFluid({ className }: { className?: string }) {
     const canvas = ref.current;
     const area = canvas?.parentElement;
     if (!canvas || !area) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (matchMedia("(hover: none), (max-width: 760px), (prefers-reduced-motion: reduce)").matches) return;
     return startFluid(canvas, area);
   }, []);
 

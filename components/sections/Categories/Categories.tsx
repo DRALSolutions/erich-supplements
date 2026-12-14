@@ -7,7 +7,7 @@ import { CategoryTile } from "./CategoryTile";
 import styles from "./Categories.module.css";
 
 /** Fotos dos cards: coluna "Imagem" da aba Categorias. Se a planilha falhar, os cards ficam sem foto. */
-async function sheetImages(): Promise<Record<string, string>> {
+export async function sheetImages(): Promise<Record<string, string>> {
   try {
     return (await getCatalog()).categoryImages;
   } catch {

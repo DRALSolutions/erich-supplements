@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { heroPhoto, links, site } from "@/data/site";
+import { heroPhotos, links, site } from "@/data/site";
 import { PhotoSlot } from "@/components/ui/PhotoSlot/PhotoSlot";
 import { HeroFluid } from "@/components/effects/HeroFluid";
 import { HeroProducts } from "./HeroProducts";
@@ -68,20 +68,33 @@ export function Hero() {
   );
 }
 
-/** Foto grande da loja logo abaixo do hero, de ponta a ponta. */
-export function HeroPhoto() {
-  return <PhotoSlot photo={heroPhoto} className={styles.bigPhoto} sizes="100vw" priority />;
+/** Fotos da loja logo abaixo do hero: à esquerda foto, frase e foto; à direita uma foto inteira. */
+function HeroPhotos() {
+  const [inside, shelves, counter] = heroPhotos;
+  return (
+    <div className={styles.photos}>
+      <PhotoSlot photo={inside} className={styles.inside} sizes="(max-width: 860px) 100vw, 60vw" />
+      <div className={styles.statement}>
+        <h2>
+          Aqui você vê, pega e <em>leva na hora.</em>
+        </h2>
+        <p>Loja física em {site.address.city}, com as marcas na prateleira e gente que treina pra te orientar.</p>
+      </div>
+      <PhotoSlot photo={shelves} className={styles.shelves} sizes="(max-width: 860px) 50vw, 60vw" />
+      <PhotoSlot photo={counter} className={styles.counter} sizes="(max-width: 860px) 50vw, 40vw" />
+    </div>
+  );
 }
 
 /**
- * Transição empilhada: a hero fica parada (sticky) e a foto grande sobe por cima dela.
+ * Transição empilhada: a hero fica parada (sticky) e as fotos da loja sobem por cima dela.
  * O bloco limita até onde a hero fica presa.
  */
 export function HeroStack() {
   return (
     <div className={styles.stack}>
       <Hero />
-      <HeroPhoto />
+      <HeroPhotos />
     </div>
   );
 }
