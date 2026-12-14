@@ -67,7 +67,7 @@ export const site = {
 } as const;
 
 /** Data da última revisão das páginas legais (aparece no topo de cada uma). */
-export const legalUpdatedAt = "11 de dezembro de 2026";
+export const legalUpdatedAt = "13 de dezembro de 2026";
 
 /** "Razão social · CNPJ … · endereço", só com o que estiver preenchido. */
 export function companyLine() {
@@ -248,9 +248,9 @@ export const heroPhotos: StorePhoto[] = [
     src: "/images/loja-prateleiras.webp",
   },
   {
-    label: "Atendimento no balcão",
-    alt: "Balcão de atendimento da loja com barrinhas de proteína, e o letreiro Erich Supplements na parede ao fundo",
-    src: "/images/loja-balcao.webp",
+    label: "Frente da loja",
+    alt: "Frente da loja Erich Supplements, com o letreiro sobre a vitrine de vidro e as prateleiras iluminadas lá dentro",
+    src: "/images/loja-fachada.webp",
   },
 ];
 

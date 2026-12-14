@@ -138,11 +138,12 @@
   display: flex;
   justify-content: center;
 }
-/* a área de toque é maior que a bolinha desenhada */
+/* a área de toque é maior que a bolinha desenhada (mínimo de 24px por lado) */
 .dots button {
   display: grid;
   place-items: center;
   height: 1.75rem;
+  min-width: 1.75rem;
   padding: 0 0.3rem;
   border: 0;
   background: none;

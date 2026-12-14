@@ -213,7 +213,7 @@
   grid-template:
     "inside inside"
     "statement statement"
-    "shelves counter"
+    "shelves front"
     / minmax(0, 1fr) minmax(0, 1fr);
   column-gap: 4px;
   background: var(--white);
@@ -227,9 +227,13 @@
   grid-area: shelves;
   aspect-ratio: 3 / 4;
 }
-.counter {
-  grid-area: counter;
+.front {
+  grid-area: front;
   aspect-ratio: 3 / 4;
+}
+/* centraliza o recorte no letreiro */
+.front img {
+  object-position: 58% center;
 }
 .statement {
   grid-area: statement;
@@ -264,10 +268,11 @@
   .photos {
     z-index: 5;
     grid-template:
-      "inside counter" minmax(0, 1.15fr)
-      "statement counter" auto
-      "shelves counter" minmax(0, 1fr)
-      / minmax(0, 1.5fr) minmax(0, 1fr);
+      "inside front" minmax(0, 1.15fr)
+      "statement front" auto
+      "shelves front" minmax(0, 1fr)
+      /* janela estreita e alta: a direita ganha largura para o letreiro caber inteiro */
+      / minmax(0, 1.5fr) minmax(min(58vh, 50vw), 1fr);
     height: 100vh;
     height: 100svh;
     box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.18);

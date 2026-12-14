@@ -70,7 +70,7 @@ export function Hero() {
 
 /** Fotos da loja logo abaixo do hero: à esquerda foto, frase e foto; à direita uma foto inteira. */
 function HeroPhotos() {
-  const [inside, shelves, counter] = heroPhotos;
+  const [inside, shelves, front] = heroPhotos;
   return (
     <div className={styles.photos}>
       <PhotoSlot photo={inside} className={styles.inside} sizes="(max-width: 860px) 100vw, 60vw" />
@@ -81,7 +81,8 @@ function HeroPhotos() {
         <p>Loja física em {site.address.city}, com as marcas na prateleira e gente que treina pra te orientar.</p>
       </div>
       <PhotoSlot photo={shelves} className={styles.shelves} sizes="(max-width: 860px) 50vw, 60vw" />
-      <PhotoSlot photo={counter} className={styles.counter} sizes="(max-width: 860px) 50vw, 40vw" />
+      {/* foto deitada num espaço em pé: a largura usada vem da altura (4:3), por isso o `sizes` maior */}
+      <PhotoSlot photo={front} className={styles.front} sizes="(max-width: 860px) 90vw, 134vh" />
     </div>
   );
 }
