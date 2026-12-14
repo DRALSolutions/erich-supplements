@@ -18,11 +18,8 @@ export function ProductCard({
   product,
   onOpen,
   priority,
-  index,
 }: {
   product: Product;
-  /** posição na vitrine ("01", "02"…), como as listas da home */
-  index?: number;
   onOpen: (product: Product) => void;
   priority?: boolean;
 }) {
@@ -84,7 +81,6 @@ export function ProductCard({
         </span>
         <span className={styles.body}>
           <span className={styles.kicker}>
-            {index !== undefined && <span className={styles.idx}>{String(index).padStart(2, "0")}</span>}
             <span className={styles.brand}>{product.brand}</span>
           </span>
           <span className={styles.name}>{product.name}</span>

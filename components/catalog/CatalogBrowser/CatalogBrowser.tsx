@@ -141,7 +141,6 @@ export function CatalogBrowser({ catalog, searchParams }: { catalog: Catalog; se
                   <li key={p.id}>
                     <ProductCard
                       product={p}
-                      index={page.start + i + 1}
                       onOpen={(prod) => set({ produto: prod.id })}
                       priority={i < 4}
                     />

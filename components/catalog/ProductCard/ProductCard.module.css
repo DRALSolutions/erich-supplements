@@ -140,16 +140,6 @@ img.photoHover {
   align-items: baseline;
   gap: 0.55rem;
 }
-.idx {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #111;
-}
-.idx::after {
-  content: "—";
-  margin-left: 0.55rem;
-  color: #b5b5ae;
-}
 .brand {
   font-size: 0.72rem;
   font-weight: 700;
