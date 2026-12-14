@@ -1,38 +1,49 @@
 import Image from "next/image";
-import { categories, products } from "@/data/site";
-import { cx } from "@/lib/cx";
-import { sheetImages } from "../Categories/Categories";
+import { catalogFor, categories } from "@/data/site";
+import { getCatalog } from "@/lib/catalog/get-catalog";
 import styles from "./Gallery.module.css";
 
-type Card = { name: string; tag: string; href: string; src?: string; loose?: boolean };
+type Card = { name: string; href: string; src?: string };
 
-/** Alterna uma categoria (foto da planilha, preenchendo o card) e um dos mais pedidos (produto solto). */
-function buildCards(images: Record<string, string>): Card[] {
-  return categories.flatMap((c, i) => {
-    const p = products[i];
-    const category: Card = { name: c.title.join(" "), tag: "Categoria", href: c.href, src: images[c.slug] };
-    return p ? [category, { name: p.name, tag: "Mais pedido", href: p.href, src: p.image.src, loose: true }] : [category];
-  });
+/** cards mínimos numa volta da faixa, para ela sempre cobrir a tela (sem "buraco" no loop) */
+const MIN_CARDS = 8;
+
+/**
+ * Categorias da aba Categorias que têm foto, na "Ordem de exibição".
+ * Se a planilha falhar (ou nenhuma tiver foto), usa as categorias da home, sem foto.
+ */
+async function sheetCards(): Promise<Card[]> {
+  try {
+    const list = (await getCatalog()).sheetCategories;
+    if (list.length)
+      return list.map((c) => ({ name: c.name, href: catalogFor(c.slug), src: c.image }));
+  } catch {
+    // segue para as categorias da home
+  }
+  return categories.map((c) => ({ name: c.title.join(" "), href: c.href }));
 }
 
-/** Faixa de cards do catálogo passando sozinha; para com o mouse ou o foco em cima. */
+/** Faixa com as fotos das categorias da planilha passando sozinha; para com o mouse ou o foco em cima. */
 export async function ShelfStrip() {
-  const cards = buildCards(await sheetImages());
-  // repetida 2x para o loop não ter "buraco"; a cópia fica fora do teclado e do leitor de tela
+  const base = await sheetCards();
+  // poucas categorias: repete a lista até encher a volta
+  const cards = Array.from({ length: Math.ceil(MIN_CARDS / base.length) }, () => base).flat();
+  // a faixa é repetida 2x para o loop não ter "buraco"; repetições ficam fora do teclado e do leitor de tela
   const row = (copy: boolean) => (
     <ul className={styles.row} aria-hidden={copy || undefined}>
-      {cards.map((c) => (
-        <li key={c.name}>
-          <a href={c.href} className={cx(styles.card, c.loose && styles.loose)} tabIndex={copy ? -1 : undefined}>
-            {c.src && (
-              <Image src={c.src} alt="" fill sizes="(max-width: 860px) 45vw, 20vw" unoptimized={!c.loose} />
-            )}
-            <span className={styles.tag}>{c.tag}</span>
-            <span className={styles.cardName}>{c.name}</span>
-            <span className={styles.cardGo}>Ver</span>
-          </a>
-        </li>
-      ))}
+      {cards.map((c, i) => {
+        const hidden = copy || i >= base.length;
+        return (
+          <li key={i} aria-hidden={(!copy && hidden) || undefined}>
+            <a href={c.href} className={styles.card} tabIndex={hidden ? -1 : undefined}>
+              {c.src && <Image src={c.src} alt="" fill sizes="(max-width: 860px) 45vw, 20vw" unoptimized />}
+              <span className={styles.tag}>Categoria</span>
+              <span className={styles.cardName}>{c.name}</span>
+              <span className={styles.cardGo}>Ver</span>
+            </a>
+          </li>
+        );
+      })}
     </ul>
   );
 

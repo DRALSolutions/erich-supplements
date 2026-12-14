@@ -52,6 +52,8 @@ export type Catalog = {
   categories: CatalogCategory[];
   /** foto de cada categoria ativa da aba Categorias (mesmo sem produto), pelo slug do nome */
   categoryImages: Record<string, string>;
+  /** categorias ativas da aba Categorias que têm foto (mesmo sem produto), na "Ordem de exibição" */
+  sheetCategories: { slug: string; name: string; image: string }[];
   brands: { name: string; count: number }[];
   goals: { name: string; count: number }[];
 };

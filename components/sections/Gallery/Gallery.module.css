@@ -210,17 +210,6 @@
   inset: 40% 0 0;
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
 }
-.loose {
-  background: var(--grey);
-  color: #111;
-}
-.loose img {
-  object-fit: contain;
-  padding: 0.6rem 0 1.9rem;
-}
-.loose::after {
-  content: none;
-}
 .tag,
 .cardName,
 .cardGo {

@@ -494,10 +494,20 @@ export function rowsToCatalog(
     if (info.active && info.image)
       categoryImages[slugify(info.name)] = info.image;
 
+  const sheetCategories = [...(categoryById?.values() ?? [])]
+    .filter((info) => info.active && info.image)
+    .sort((a, b) => a.order - b.order)
+    .map((info) => ({
+      slug: slugify(info.name),
+      name: info.name,
+      image: info.image as string,
+    }));
+
   return {
     products,
     categories,
     categoryImages,
+    sheetCategories,
     brands: countBy(products, (p) => (p.brand ? [p.brand] : [])).sort((a, b) =>
       a.name.localeCompare(b.name, "pt-BR"),
     ),
