@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SheetImage } from "@/components/ui/SheetImage/SheetImage";
 import { catalogFor, categories } from "@/data/site";
 import { getCatalog } from "@/lib/catalog/get-catalog";
 import styles from "./Gallery.module.css";
@@ -36,7 +36,7 @@ export async function ShelfStrip() {
         return (
           <li key={i} aria-hidden={(!copy && hidden) || undefined}>
             <a href={c.href} className={styles.card} tabIndex={hidden ? -1 : undefined}>
-              {c.src && <Image src={c.src} alt="" fill sizes="(max-width: 860px) 45vw, 20vw" unoptimized />}
+              {c.src && <SheetImage src={c.src} alt="" fill sizes="(max-width: 860px) 45vw, 20vw" />}
               <span className={styles.tag}>Categoria</span>
               <span className={styles.cardName}>{c.name}</span>
               <span className={styles.cardGo}>Ver</span>

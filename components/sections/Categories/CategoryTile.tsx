@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import Image from "next/image";
+import { SheetImage } from "@/components/ui/SheetImage/SheetImage";
 import type { Category } from "@/data/site";
 import { cx } from "@/lib/cx";
 import styles from "./Categories.module.css";
@@ -19,11 +19,10 @@ export function CategoryTile({
   return (
     <a href={href} className={cx(styles.tile, variant && styles[variant], !sheetImage && styles.plain)} data-reveal>
       {sheetImage && (
-        <Image
+        <SheetImage
           className={styles.photo}
           src={sheetImage}
           alt=""
-          unoptimized
           fill
           sizes={variant ? "(max-width: 560px) 100vw, 50vw" : "(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 25vw"}
         />

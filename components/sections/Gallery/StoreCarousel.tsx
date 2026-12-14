@@ -97,6 +97,8 @@ export function StoreCarousel() {
                   sizes="(max-width: 860px) 86vw, 58vw"
                   // são poucas fotos: carrega todas já, senão a próxima entra preta e a foto chega no meio da animação
                   loading="eager"
+                  // sem passar na frente das fotos que já estão na tela
+                  fetchPriority="low"
                   draggable={false}
                   style={{ objectPosition: slide.photo.position }}
                 />

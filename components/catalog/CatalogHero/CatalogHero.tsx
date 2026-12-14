@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SheetImage } from "@/components/ui/SheetImage/SheetImage";
 import Link from "next/link";
 import type { Catalog } from "@/lib/catalog/types";
 import { cx } from "@/lib/cx";
@@ -61,13 +61,12 @@ export function CatalogHero({ catalog }: { catalog: Catalog }) {
               className={cx(styles.cat, !photo && styles.catPlain)}
             >
               {photo && (
-                <Image
+                <SheetImage
                   className={styles.photo}
                   src={photo}
                   alt=""
                   fill
                   sizes="(max-width: 640px) 60vw, 280px"
-                  unoptimized
                   priority={i < 3}
                 />
               )}

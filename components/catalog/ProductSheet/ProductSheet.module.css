@@ -387,6 +387,12 @@
   }
 }
 
+/* aviso junto do preço: promoção depende da forma de pagamento */
+.promoPay {
+  color: #55554f;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
 /* promoção da aba Promocoes: descrição + validade */
 .promo {
   display: flex;

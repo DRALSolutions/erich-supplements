@@ -10,6 +10,7 @@ import {
   whatsappLink,
 } from "@/lib/catalog/format";
 import type { Product } from "@/lib/catalog/types";
+import { SheetImage } from "@/components/ui/SheetImage/SheetImage";
 import { cx } from "@/lib/cx";
 import { useCart } from "../CartProvider";
 import { useScrollLock } from "../useScrollLock";
@@ -126,8 +127,7 @@ function SheetBody({
                 aria-label={`Foto ${i + 1} de ${photos.length}`}
                 aria-pressed={i === shown}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element -- miniatura de link externo */}
-                <img src={url} alt="" loading="lazy" />
+                <SheetImage src={url} alt="" width={64} height={88} />
               </button>
             ))}
           </div>
@@ -166,6 +166,11 @@ function SheetBody({
             {product.promoEnds && (
               <em>Válida até {shortDate(product.promoEnds)}</em>
             )}
+          </p>
+        )}
+        {product.promoPrice && (
+          <p className={styles.promoPay}>
+            O preço promocional pode valer só para algumas formas de pagamento. Confirme no WhatsApp.
           </p>
         )}
 

@@ -8,6 +8,7 @@ import {
   needsChoice,
 } from "@/lib/catalog/format";
 import type { Product } from "@/lib/catalog/types";
+import { SheetImage } from "@/components/ui/SheetImage/SheetImage";
 import { cx } from "@/lib/cx";
 import { useCart } from "../CartProvider";
 import { ProductImage } from "../ProductImage/ProductImage";
@@ -50,13 +51,13 @@ export function ProductCard({
           />
           {product.hoverImage && (
             // segunda foto: aparece por cima da primeira ao passar o mouse
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <SheetImage
               className={cx(styles.photo, styles.photoHover)}
               src={product.hoverImage}
               alt=""
-              loading="lazy"
-              decoding="async"
+              width={600}
+              height={824}
+              sizes="(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 22vw"
             />
           )}
           <span className={styles.badges}>
