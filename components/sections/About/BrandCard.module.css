@@ -42,6 +42,19 @@
   opacity: 1;
 }
 
+/* link cobrindo o card todo (catálogo em Acessórios) */
+.link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+}
+.link:focus-visible {
+  outline: 2px solid var(--green);
+  /* para dentro: o card corta o que passa da borda */
+  outline-offset: -4px;
+}
+
 /* topo: número à esquerda, etiqueta à direita */
 .top {
   position: relative;
@@ -122,7 +135,8 @@
 }
 .swatches {
   position: absolute;
-  z-index: 1;
+  /* acima do link do card: escolher a cor não abre o catálogo */
+  z-index: 3;
   right: -0.4rem;
   top: 50%;
   translate: 0 -50%;

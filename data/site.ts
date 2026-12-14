@@ -28,6 +28,8 @@ export const catalogCategories = {
   creatina: "creatina",
   preTreino: "pre-treino",
   snacks: "snacks",
+  /** produtos da Linha Erich (camiseta, coqueteleira, boné…) */
+  acessorios: "acessorios",
 } as const;
 
 /** Link do catálogo já filtrado por uma categoria. */
