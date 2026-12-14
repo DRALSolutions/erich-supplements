@@ -270,6 +270,12 @@
     height: var(--card-h);
   }
 }
+/* faixa solta (celular/tablet, mesma regra do HorizontalRail): respiro entre o traço e o título */
+@media (max-height: 499px), (max-width: 960px) {
+  .brandHead {
+    padding-top: clamp(1.75rem, 7vw, 2.5rem);
+  }
+}
 /* celular: os 3 números lado a lado, só número + rótulo (sem o texto longo) */
 @media (max-width: 480px) {
   .stats li {
