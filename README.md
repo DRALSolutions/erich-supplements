@@ -37,7 +37,7 @@ Textos, links, fotos e dados da loja ficam em **`data/site.ts`**:
 | "Mais pedidos" da home | `products` |
 | Produtos da marca (Linha Erich) | `brandProducts` |
 | Horários | `openingHours` |
-| Fotos da loja | `heroPhoto`, `galleryPhotos` |
+| Fotos da loja | `heroPhotos` (abaixo do hero), `storeSlides` (carrossel) |
 
 Foto sem `src` aparece como um marcador com o nome dela (`components/ui/PhotoSlot`).
 

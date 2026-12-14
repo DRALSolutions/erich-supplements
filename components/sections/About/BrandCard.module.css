@@ -90,17 +90,69 @@
 }
 .img {
   object-fit: contain;
-  /* o fundo branco da foto some no fundo do card */
-  mix-blend-mode: multiply;
-  rotate: var(--angle, 0deg);
   scale: 0.9;
-  transition:
-    transform 0.6s var(--ease),
-    rotate 0.6s var(--ease);
+  transition: transform 0.6s var(--ease);
+}
+/* o fundo branco da foto some no fundo do card */
+.onWhite {
+  mix-blend-mode: multiply;
 }
 .card:hover .img {
   transform: translateY(-10px) scale(1.04);
-  rotate: calc(var(--angle, 0deg) * 0.6);
+}
+
+.tilted {
+  rotate: 9deg;
+  scale: 0.96;
+}
+
+/* produto em várias cores: uma foto em cima da outra, só a escolhida aparece */
+.color {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  translate: 0 14px;
+  transition:
+    opacity 0.45s,
+    translate 0.6s var(--ease);
+}
+.shown {
+  opacity: 1;
+  translate: none;
+}
+.swatches {
+  position: absolute;
+  z-index: 1;
+  right: -0.4rem;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+}
+/* a área de toque é maior que a bolinha desenhada */
+.swatches button {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.swatches button::before {
+  content: "";
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow:
+    0 0 0 2px #f1f1ed,
+    0 0 0 3px rgba(17, 17, 17, 0.2);
+  transition: box-shadow 0.25s;
+}
+.swatches button[aria-pressed="true"]::before {
+  box-shadow:
+    0 0 0 3px #f1f1ed,
+    0 0 0 5px #111;
 }
 
 .soon {
@@ -146,6 +198,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .card,
+  .color,
   .img {
     transition: none;
   }
@@ -154,6 +207,5 @@
   }
   .card:hover .img {
     transform: none;
-    rotate: var(--angle, 0deg);
   }
 }

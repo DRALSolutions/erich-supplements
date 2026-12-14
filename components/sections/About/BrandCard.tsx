@@ -1,29 +1,35 @@
 import Image from "next/image";
 import type { BrandProduct } from "@/data/site";
 import { cx } from "@/lib/cx";
+import { ColorPicker } from "./ColorPicker";
 import styles from "./BrandCard.module.css";
 
 /**
  * Card da Linha Erich: vitrine clara de estúdio com o produto solto no meio.
- * A foto (fundo branco) usa "multiply", então o branco some no fundo do card
- * e só o produto aparece. Sem `src` mostra um marcador "foto em breve".
+ * As fotos são recortadas; as de fundo branco usam "multiply", que faz o branco sumir
+ * no fundo do card. Com `colors` mostra uma cor por vez. Sem foto, mostra um marcador "foto em breve".
  */
 export function BrandCard({ product, index }: { product: BrandProduct; index: number }) {
-  const { name, src, alt, angle, wide } = product;
+  const { name, src, colors, alt, wide, whiteBackground } = product;
 
   return (
-    <article
-      className={cx(styles.card, wide && styles.wide)}
-      style={angle != null ? ({ "--angle": `${angle}deg` } as React.CSSProperties) : undefined}
-    >
+    <article className={cx(styles.card, wide && styles.wide)}>
       <header className={styles.top}>
         <span className={styles.num}>{String(index).padStart(2, "0")}</span>
         <span className={styles.tag}>Na loja</span>
       </header>
 
       <div className={styles.media}>
-        {src ? (
-          <Image className={styles.img} src={src} alt={alt} fill sizes="(max-width: 860px) 80vw, 40vw" />
+        {colors ? (
+          <ColorPicker colors={colors} alt={alt} />
+        ) : src ? (
+          <Image
+            className={cx(styles.img, whiteBackground && styles.onWhite)}
+            src={src}
+            alt={alt}
+            fill
+            sizes="(max-width: 860px) 80vw, 40vw"
+          />
         ) : (
           <p className={styles.soon}>Foto em breve</p>
         )}
