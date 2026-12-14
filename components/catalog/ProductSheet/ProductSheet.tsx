@@ -7,7 +7,6 @@ import {
   formatPrice,
   shortDate,
   maxQty,
-  productMessage,
   whatsappLink,
 } from "@/lib/catalog/format";
 import type { Product } from "@/lib/catalog/types";
@@ -59,7 +58,7 @@ function SheetBody({
   product: Product;
   onClose: () => void;
 }) {
-  const { add, open, lines } = useCart();
+  const { add, open, buyNow, lines } = useCart();
   const [option, setOption] = useState<string | null>(
     product.options.length === 1 ? product.options[0] : null,
   );
@@ -85,6 +84,13 @@ function SheetBody({
     add(product, option, Math.min(qty, available));
     onClose();
     if (thenOpen) open();
+  };
+
+  // abre o painel do pedido só com este produto (nome, entrega e endereço antes do WhatsApp)
+  const orderNow = () => {
+    if (mustChoose) return setMissing(true);
+    onClose();
+    buyNow(product, option, Math.min(qty, Math.max(1, available)));
   };
 
   return (
@@ -229,20 +235,13 @@ function SheetBody({
                   : "Todo o estoque já está na sacola"}
               </button>
             </div>
-            <a
+            <button
+              type="button"
               className={cx(styles.secondary, mustChoose && styles.disabled)}
-              href={whatsappLink(productMessage(product, option, qty))}
-              target="_blank"
-              rel="noopener"
-              onClick={(e) => {
-                if (mustChoose) {
-                  e.preventDefault();
-                  setMissing(true);
-                }
-              }}
+              onClick={orderNow}
             >
-              Pedir agora pelo WhatsApp ↗
-            </a>
+              Pedir agora pelo WhatsApp
+            </button>
           </div>
         ) : (
           <div className={styles.actions}>

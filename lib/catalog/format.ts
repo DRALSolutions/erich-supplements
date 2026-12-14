@@ -37,6 +37,25 @@ export const cartTotal = (lines: CartLine[]) =>
 
 export type Delivery = "retirada" | "entrega";
 
+export type Address = {
+  street: string;
+  district: string;
+  city: string;
+  reference: string;
+  /** link do Google Maps com o ponto da pessoa, quando ela quis informar */
+  mapUrl?: string;
+};
+
+function addressLines(a: Address) {
+  const reference = a.reference.trim();
+  return [
+    "Quero receber por entrega:",
+    [a.street, a.district, a.city].map((s) => s.trim()).filter(Boolean).join(", "),
+    ...(reference ? [`Referência: ${reference}`] : []),
+    ...(a.mapUrl ? [`Localização: ${a.mapUrl}`] : []),
+  ];
+}
+
 /** Texto do pedido que vai pronto para o WhatsApp da loja. */
 function lineText(l: Pick<CartLine, "product" | "option" | "qty">) {
   const detail = [l.product.brand, l.product.size, l.option]
@@ -47,7 +66,7 @@ function lineText(l: Pick<CartLine, "product" | "option" | "qty">) {
 
 export function orderMessage(
   lines: CartLine[],
-  opts: { name?: string; delivery: Delivery },
+  opts: { name?: string; delivery: Delivery; address: Address },
 ) {
   return [
     `Olá! ${opts.name ? `Sou ${opts.name} e vi` : "Vi"} o catálogo no site e quero fazer um pedido:`,
@@ -55,9 +74,10 @@ export function orderMessage(
     ...lines.map(lineText),
     "",
     `Total: ${formatPrice(cartTotal(lines))}`,
-    opts.delivery === "entrega"
-      ? "Quero receber por entrega."
-      : "Vou retirar na loja.",
+    "",
+    ...(opts.delivery === "entrega"
+      ? addressLines(opts.address)
+      : ["Vou retirar na loja."]),
   ].join("\n");
 }
 
@@ -69,17 +89,4 @@ export function orderMessage(
 export function whatsappLink(message: string) {
   const number = site.whatsappNumber.replace(/\D/g, "");
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
-}
-
-/** Pedido rápido de um produto só (botão "Pedir agora"). */
-export function productMessage(
-  product: Product,
-  option: string | null,
-  qty: number,
-) {
-  return [
-    "Olá! Vi no catálogo do site e quero:",
-    "",
-    lineText({ product, option, qty }),
-  ].join("\n");
 }

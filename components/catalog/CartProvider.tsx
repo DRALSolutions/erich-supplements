@@ -10,7 +10,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { cartTotal, maxQty, type CartLine } from "@/lib/catalog/format";
+import { maxQty, type CartLine } from "@/lib/catalog/format";
 import type { Product } from "@/lib/catalog/types";
 
 /** Sacola do catálogo: fica salva no navegador e vira mensagem de WhatsApp. */
@@ -21,11 +21,14 @@ const STORAGE_KEY = "erich-sacola-v1";
 type CartContextValue = {
   lines: CartLine[];
   count: number;
-  total: number;
   add: (product: Product, option: string | null, qty?: number) => void;
   setQty: (key: string, qty: number) => void;
   remove: (key: string) => void;
   clear: () => void;
+  /** pedido de um produto só ("Pedir agora"): usa o painel da sacola sem mexer nela */
+  quick: CartLine | null;
+  buyNow: (product: Product, option: string | null, qty: number) => void;
+  setQuickQty: (qty: number) => void;
   isOpen: boolean;
   open: () => void;
   close: () => void;
@@ -98,6 +101,7 @@ export function CartProvider({
   const raw = useSyncExternalStore(subscribe, readRaw, () => "[]");
   const saved = useMemo(() => parseSaved(raw), [raw]);
   const [isOpen, setOpen] = useState(false);
+  const [quick, setQuick] = useState<CartLine | null>(null);
   const [notice, setNotice] = useState<CartContextValue["notice"]>(null);
   const noticeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -182,17 +186,27 @@ export function CartProvider({
   const value: CartContextValue = {
     lines,
     count: lines.reduce((n, l) => n + l.qty, 0),
-    total: cartTotal(lines),
     add,
     setQty,
     remove: (key) => setQty(key, 0),
     clear: () => writeSaved(() => []),
+    quick,
+    buyNow: (product, option, qty) => {
+      setNotice(null);
+      setQuick({ key: lineKey(product.id, option), product, option, qty });
+      setOpen(true);
+    },
+    setQuickQty: (qty) => setQuick((q) => q && { ...q, qty }),
     isOpen,
     open: () => {
       setNotice(null);
+      setQuick(null);
       setOpen(true);
     },
-    close: () => setOpen(false),
+    close: () => {
+      setOpen(false);
+      setQuick(null);
+    },
     notice,
   };
 

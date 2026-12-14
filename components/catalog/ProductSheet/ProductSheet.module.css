@@ -313,6 +313,7 @@
 }
 .secondary {
   border: 1.5px solid #111;
+  background: none;
   color: #111;
 }
 .secondary:hover {

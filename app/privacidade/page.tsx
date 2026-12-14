@@ -38,9 +38,15 @@ export default function PrivacyPage() {
             sacola ou limpe os dados do site no navegador.
           </li>
           <li>
-            <strong>Pedido e conversa no WhatsApp:</strong> ao enviar a sacola, o WhatsApp abre com a lista de produtos
-            e a forma de entrega escolhida. A partir daí recebemos o que você nos enviar na conversa: nome, número de
-            telefone, itens do pedido e, se pedir entrega, o endereço.
+            <strong>Pedido e conversa no WhatsApp:</strong> ao enviar a sacola, o WhatsApp abre com a lista de produtos,
+            a forma de entrega e o que você preencheu na sacola: nome (opcional) e, se pedir entrega, o endereço. O site
+            não guarda esses dados: eles só chegam até nós quando você envia a mensagem, junto com o seu número de
+            telefone.
+          </li>
+          <li>
+            <strong>Localização (opcional):</strong> se você tocar em “Adicionar minha localização”, o navegador pede a
+            sua permissão e o ponto no mapa entra na mensagem como um link do Google Maps. Serve só para a entrega e dá
+            para tirar antes de enviar.
           </li>
           <li>
             <strong>Dados técnicos de acesso:</strong> como qualquer site, a empresa de hospedagem registra dados
@@ -71,7 +77,7 @@ export default function PrivacyPage() {
             <strong>Hospedagem do site</strong> e serviços do Google, de onde vêm as fotos dos produtos.
           </li>
           <li>
-            <strong>Entregador</strong>, com nome, telefone e endereço, quando você escolhe entrega.
+            <strong>Entregador</strong>, com nome, telefone, endereço e localização (se informada), quando você escolhe entrega.
           </li>
           <li>
             <strong>Contabilidade e órgãos públicos</strong>, quando a lei exige (por exemplo, dados da nota fiscal).
